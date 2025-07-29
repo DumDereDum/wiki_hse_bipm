@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+
+<html lang="ru" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Визуализация, регрессия и прогнозирование временных рядов &#8212; документация AI 1.0</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=5ecbeea2" />
+    <link rel="stylesheet" type="text/css" href="../_static/basic.css?v=b08954a9" />
+    <link rel="stylesheet" type="text/css" href="../_static/alabaster.css?v=27fed22d" />
+    <script src="../_static/documentation_options.js?v=9ca2116e"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/translations.js?v=cd1d70c9"></script>
+    <link rel="index" title="Алфавитный указатель" href="../genindex.html" />
+    <link rel="search" title="Поиск" href="../search.html" />
+    <link rel="next" title="Контрольная работа №1" href="practice06.html" />
+    <link rel="prev" title="Линейная регрессия и сравнение моделей" href="practice04.html" />
+   
+  <link rel="stylesheet" href="../_static/custom.css" type="text/css" />
+  
+
+  
+  
+
+  </head><body>
+  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          
+
+          <div class="body" role="main">
+            
+  <section id="id1">
+<h1>Визуализация, регрессия и прогнозирование временных рядов<a class="headerlink" href="#id1" title="Ссылка на этот заголовок">¶</a></h1>
+<section id="id2">
+<h2>Задание 1. Визуализация данных<a class="headerlink" href="#id2" title="Ссылка на этот заголовок">¶</a></h2>
+<ul class="simple">
+<li><p>Постройте график по данным о заболеваемости.</p></li>
+<li><p>Например: отобразите топ-10 стран с наибольшим числом заболевших за последний месяц или неделю.</p></li>
+<li><p>Можно использовать библиотеки <cite>matplotlib</cite>, <cite>seaborn</cite>, <cite>pandas</cite> для визуализации.</p></li>
+</ul>
+<p><strong>Совет:</strong></p>
+<p>Перед построением графика убедитесь, что данные корректно агрегированы по странам и выбрана нужная временная гранулярность (неделя/месяц).</p>
+</section>
+<section id="id3">
+<h2>Задание 2. Регрессионный анализ<a class="headerlink" href="#id3" title="Ссылка на этот заголовок">¶</a></h2>
+<ul class="simple">
+<li><p>Найдите показатели качества (например, R², MAE, RMSE) для моделей линейной регрессии:</p>
+<ul>
+<li><p>Ridge Regression</p></li>
+<li><p>Lasso Regression</p></li>
+</ul>
+</li>
+</ul>
+<p><a class="reference external" href="https://colab.research.google.com/drive/1RLpYNIFLtQjZVZqWBXvT9QRy854Zj4D8?usp=sharing">Пример развернутого решения</a></p>
+<p><strong>Рекомендация:</strong>
+Используйте масштабирование признаков перед обучением моделей. Не забудьте разделить данные на обучающую и тестовую выборки.</p>
+</section>
+<section id="id5">
+<h2>Задание 3. Прогнозирование<a class="headerlink" href="#id5" title="Ссылка на этот заголовок">¶</a></h2>
+<ul class="simple">
+<li><p>Сделайте прогноз числа заболевших на выбранный день.</p></li>
+<li><p>Сравните прогноз с фактическим (истинным) значением за этот день.</p></li>
+<li><p>Оцените ошибку прогноза по выбранной вами метрике.</p></li>
+</ul>
+<p><strong>Пример кода для прогноза:</strong></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">y_pred</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">X_test</span><span class="p">)</span>
+<span class="n">actual</span> <span class="o">=</span> <span class="n">y_test</span><span class="o">.</span><span class="n">values</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+<span class="n">forecast</span> <span class="o">=</span> <span class="n">y_pred</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Фактическое значение: </span><span class="si">{</span><span class="n">actual</span><span class="si">}</span><span class="s2">, Прогноз: </span><span class="si">{</span><span class="n">forecast</span><span class="si">}</span><span class="s2">, Ошибка: </span><span class="si">{</span><span class="nb">abs</span><span class="p">(</span><span class="n">actual</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">forecast</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="lama-lightautoml">
+<h2>Задание 4* (по желанию). Модель с использованием LAMA (LightAutoML)<a class="headerlink" href="#lama-lightautoml" title="Ссылка на этот заголовок">¶</a></h2>
+<ul class="simple">
+<li><p>Решите задачу прогнозирования с помощью LightAutoML (LAMA).</p></li>
+<li><p><a class="reference external" href="https://colab.research.google.com/github/AILab-MLTools/LightAutoML/blob/master/examples/tutorials/Tutorial_11_time_series.ipynb">Пример для временных рядов</a></p></li>
+</ul>
+</section>
+</section>
+
+
+          </div>
+          
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+<h1 class="logo"><a href="../index.html">AI</a></h1>
+
+
+
+
+
+
+
+
+
+<search id="searchbox" style="display: none" role="search">
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Search"/>
+      <input type="submit" value="Искать" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script><h3>Навигация</h3>
+<p class="caption" role="heading"><span class="caption-text">Конспекты лекций</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../topics/introduction_to_AI.html">Введение в искусственный интеллект</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../topics/speech_signal.html">Речевой сигнал. Основные характеристики</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../topics/linear_regression.html">Линейная регрессия</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../topics/multivariate_linear_regression.html">Многомерная линейная регрессия. Работа с признаками</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../topics/time_series_forecasting.html">Прогнозирование временных рядов</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../topics/binary_classification.html">Бинарная классификация</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../topics/multi-class_classification.html">Многоклассовая классификация</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Практические занятия</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="project.html">Проект по машинному обучению</a></li>
+<li class="toctree-l1"><a class="reference internal" href="practice02.html">Работа с аудиоданными</a></li>
+<li class="toctree-l1"><a class="reference internal" href="practice03.html">Линейная регрессия, регуляризация, подбор параметров</a></li>
+<li class="toctree-l1"><a class="reference internal" href="practice04.html">Линейная регрессия и сравнение моделей</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Визуализация, регрессия и прогнозирование временных рядов</a></li>
+<li class="toctree-l1"><a class="reference internal" href="practice06.html">Контрольная работа №1</a></li>
+<li class="toctree-l1"><a class="reference internal" href="practice07.html">Классификация, сравнение моделей и работа с речевыми данными</a></li>
+<li class="toctree-l1"><a class="reference internal" href="practice08.html">Классификация изображений с использованием нейронных сетей</a></li>
+<li class="toctree-l1"><a class="reference internal" href="practice09.html">Многоклассовая классификация и распознавание образов</a></li>
+<li class="toctree-l1"><a class="reference internal" href="practice10.html">Контрольная работа №2</a></li>
+<li class="toctree-l1"><a class="reference internal" href="practice11.html">Нейронные сети, сравнение с классическими моделями</a></li>
+<li class="toctree-l1"><a class="reference internal" href="practice12.html">Оптимизация нейронных сетей для распознавания цифр и изображений</a></li>
+<li class="toctree-l1"><a class="reference internal" href="practice14.html">Кластеризация изображений и объектов: методы, применение и анализ качества</a></li>
+<li class="toctree-l1"><a class="reference internal" href="practice15.html">Контрольная работа №3: Индивидуальные задания</a></li>
+<li class="toctree-l1"><a class="reference internal" href="practice16.html">Применение моделей YOLO для детекции и сегментации изображений</a></li>
+</ul>
+
+<div class="relations">
+<h3>Related Topics</h3>
+<ul>
+  <li><a href="../index.html">Documentation overview</a><ul>
+      <li>Previous: <a href="practice04.html" title="предыдущая глава">Линейная регрессия и сравнение моделей</a></li>
+      <li>Next: <a href="practice06.html" title="следующая глава">Контрольная работа №1</a></li>
+  </ul></li>
+</ul>
+</div>
+
+
+
+
+
+
+
+
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="footer">
+      &#169;2025, Vika.
+      
+      |
+      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 8.2.3</a>
+      &amp; <a href="https://alabaster.readthedocs.io">Alabaster 1.0.0</a>
+      
+      |
+      <a href="../_sources/practice/practice05.rst.txt"
+          rel="nofollow">Page source</a>
+    </div>
+
+    
+
+    
+  </body>
+</html>

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+
+<html lang="ru" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Многоклассовая классификация &#8212; документация AI 1.0</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=5ecbeea2" />
+    <link rel="stylesheet" type="text/css" href="../_static/basic.css?v=b08954a9" />
+    <link rel="stylesheet" type="text/css" href="../_static/alabaster.css?v=27fed22d" />
+    <script src="../_static/documentation_options.js?v=9ca2116e"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/translations.js?v=cd1d70c9"></script>
+    <link rel="index" title="Алфавитный указатель" href="../genindex.html" />
+    <link rel="search" title="Поиск" href="../search.html" />
+    <link rel="prev" title="Бинарная классификация" href="binary_classification.html" />
+   
+  <link rel="stylesheet" href="../_static/custom.css" type="text/css" />
+  
+
+  
+  
+
+  </head><body>
+  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          
+
+          <div class="body" role="main">
+            
+  <section id="id1">
+<h1>Многоклассовая классификация<a class="headerlink" href="#id1" title="Ссылка на этот заголовок">¶</a></h1>
+<section id="id2">
+<h2>Задача классификации<a class="headerlink" href="#id2" title="Ссылка на этот заголовок">¶</a></h2>
+<p>Пусть X — множество описаний объектов, Y — конечное множество номеров (имен, меток) классов. Существует неизвестная целевая зависимость — отображение y* : X → Y, значения которой известны только на объектах конечной обучающей выборки Xm = (x1,y1),…,(xm,ym). Требуется построить алгоритм a : X → Y, способный классифицировать произвольный объект x ∈ X.</p>
+<p>Примеры: распознавание рукописных цифр, распознавание эмоций человека (sad, angry, happy, neutral), распознавание животных и т.п.</p>
+</section>
+<section id="id3">
+<h2>Классификаторы<a class="headerlink" href="#id3" title="Ссылка на этот заголовок">¶</a></h2>
+<ul class="simple">
+<li><p>Деревья решений (DecisionTreeClassifier)</p></li>
+<li><p>Случайные леса (RandomForestClassifier)</p></li>
+<li><p>Методы опорных векторов (SVC)</p></li>
+<li><p>Градиентный спуск (SGDClassifier)</p></li>
+<li><p>Байесовские методы (GaussianNB)</p></li>
+</ul>
+</section>
+<section id="decision-tree">
+<h2>Деревья решений (Decision Tree)<a class="headerlink" href="#decision-tree" title="Ссылка на этот заголовок">¶</a></h2>
+<p>Цель состоит в том, чтобы создать модель, которая предсказывает значение целевой переменной, изучая простые правила принятия решений, выведенные из характеристик данных. Дерево можно рассматривать как кусочно-постоянное приближение. В основе метода лежит алгоритм разбиения данных на части с использованием различных критериев. <strong>DecisionTreeClassifier</strong> – это класс, способный выполнять мультиклассовую классификацию набора данных.</p>
+</section>
+<section id="random-forest">
+<h2>Случайные леса (Random Forest)<a class="headerlink" href="#random-forest" title="Ссылка на этот заголовок">¶</a></h2>
+<p>Основная идея заключается в использовании большого ансамбля решающих деревьев, каждое из которых отдельно имеет низкое качество классификации, но за счёт количества в совокупности получается хорошим.</p>
+<p>Параметры:</p>
+<ul class="simple">
+<li><p>n_estimators — число «деревьев» в «случайном лесу», <strong>default=100</strong>.</p></li>
+<li><p>max_features — число признаков для выбора расщепления.</p></li>
+<li><p>max_depth — максимальная глубина деревьев.</p></li>
+<li><p>min_samples_split — минимальное число объектов, необходимое для того, чтобы узел дерева мог бы расщепиться.</p></li>
+<li><p>min_samples_leaf — минимальное число объектов в листьях, <strong>default=1</strong>.</p></li>
+</ul>
+</section>
+<section id="support-vector-classification">
+<h2>Методы опорных векторов (Support Vector Classification)<a class="headerlink" href="#support-vector-classification" title="Ссылка на этот заголовок">¶</a></h2>
+<p>Основная идея метода заключается в построении гиперплоскости (пространства, размерность которого на единицу меньше размерности исходного), разделяющей объекты выборки оптимальным образом.</p>
+<p><strong>Основные параметры:</strong></p>
+<ul class="simple">
+<li><p><strong>C</strong>: float, default=1.0</p></li>
+<li><p><strong>Kernel</strong>: {„linear“, „poly“, „rbf“, „sigmoid“, „precomputed“}, default=“rbf“</p></li>
+</ul>
+</section>
+<section id="stochastic-gradient-descent">
+<h2>Градиентный спуск (Stochastic Gradient Descent)<a class="headerlink" href="#stochastic-gradient-descent" title="Ссылка на этот заголовок">¶</a></h2>
+<p>Метод оптимизации в задачах классификации. Он минимизирует функцию потерь, обновляя веса модели на каждой итерации на основе градиента функции потерь. Это позволяет алгоритму градиентного спуска находить локальные минимумы функции потерь и настраивать модель для оптимальной классификации.</p>
+<p><strong>Основные параметры:</strong></p>
+<ul class="simple">
+<li><p><strong>loss</strong>: {„hinge“, „log_loss“, „modified_huber“, „squared_hinge“, „perceptron“, „squared_error“, „huber“, „epsilon_insensitive“, „squared_epsilon_insensitive“}, default=“hinge“</p></li>
+<li><p><strong>penalty</strong>: {„l2“, „l1“, „elasticnet“, None}, default=“l2. The penalty (aka regularization term) to be used. Defaults to „l2“ which is the standard regularizer.</p></li>
+<li><p><strong>alpha</strong>: float, default=0.0001. Constant that multiplies the regularization term.</p></li>
+<li><p><strong>max_iter</strong>: int, default=1000. The maximum number of passes over the training data (aka epochs).</p></li>
+</ul>
+</section>
+<section id="gaussian-naive-bayes">
+<h2>Наивный байесовский классификатор (Gaussian Naive Bayes)<a class="headerlink" href="#gaussian-naive-bayes" title="Ссылка на этот заголовок">¶</a></h2>
+<p>Методы основаны на теореме Байеса – которая утверждает, что если плотности распределения каждого из классов известны, то искомый алгоритм можно выписать в явном аналитическом виде – позволяющей вычислить вероятность принадлежности объекта к определенному классу на основе его признаков. Метод Гаусса предполагает, что признаки независимы и каждый класс распределен по Гауссовскому (нормальному) закону, на основе параметров которого вычисляется вероятность принадлежности:</p>
+<p><strong>Основные параметры:</strong></p>
+<ul class="simple">
+<li><p><strong>priors</strong>: array-like of shape (n_classes,), default=None. Prior probabilities of the classes. If specified, the priors are not adjusted according to the data.</p></li>
+<li><p><strong>var_smoothing</strong>: float, default=1e-9. Portion of the largest variance of all features that is added to variances for calculation stability.</p></li>
+</ul>
+</section>
+<section id="id4">
+<h2>Метрики качества<a class="headerlink" href="#id4" title="Ссылка на этот заголовок">¶</a></h2>
+<ul class="simple">
+<li><p><strong>Accuracy</strong> — это показатель, который описывает общую точность предсказания модели по всем классам. Это особенно полезно, когда каждый класс одинаково важен. Он рассчитывается как отношение количества правильных прогнозов к их общему количеству. Стоит учесть, что метрика <strong>accuracy</strong> может быть обманчивой. Один из таких случаев — это несбалансированные данные.</p></li>
+<li><p><strong>F1-мера</strong>. В случае пары Precision-Recall существует популярный способ скомпоновать их в одну метрику – взять их среднее гармоническое. Данный показатель качества носит название F1-мера.</p></li>
+</ul>
+<p>Многие метрики классификации определены для двоичной классификации и требуют усреднения по классам для получения одной оценки для <strong>многоклассовой</strong> классификации. <strong>Scikit-learn</strong> предоставляет несколько методов усреднения: <strong>макро</strong>, <strong>микро, взвешенный</strong>.</p>
+<ul class="simple">
+<li><p><strong>Макро</strong> — вычисление метрики для каждого класса и получение невзвешенного среднего</p></li>
+<li><p><strong>Микро</strong> — расчет метрики на глобальном уровне путем подсчета итоговых истинных положительных результатов, ложноотрицательных и ложноположительных результатов (независимо от классов).</p></li>
+</ul>
+<p>Хотя каждый метод усреднения имеет свои преимущества, одним из общих соображений при выборе соответствующего метода является дисбаланс классов. Если у классов разное количество выборок, более информативным может быть использование <strong>макроусреднения</strong>, при котором классам меньшинства и большинства назначается одинаковый вес.</p>
+</section>
+<section id="mnist">
+<h2>Распознавание рукописных цифр (MNIST)<a class="headerlink" href="#mnist" title="Ссылка на этот заголовок">¶</a></h2>
+<p>MNIST (Modified National Institute of Standards and Technology) – один из самых популярных наборов данных в сфере машинного обучения. Он содержит 60 000 тренировочных изображений написанных от руки цифр от 0 до 9, а также 10 000 картинок для тестирования. В наборе есть 10 разных классов. Изображения с цифрами представлены в виде матриц 28 х 28, где каждая ячейка содержит определенный оттенок серого.</p>
+</section>
+<section id="id5">
+<h2>Распознавание эмоций<a class="headerlink" href="#id5" title="Ссылка на этот заголовок">¶</a></h2>
+<p>Датасет VGAF (Video level Group AFfect).</p>
+<p>3 класса эмоций:</p>
+<ul class="simple">
+<li><p>1 - Positive</p></li>
+<li><p>2 - Neutral</p></li>
+<li><p>3 – Negative</p></li>
+</ul>
+</section>
+<section id="pca-sklearn">
+<h2>PCA (sklearn)<a class="headerlink" href="#pca-sklearn" title="Ссылка на этот заголовок">¶</a></h2>
+<p>С математической точки зрения метод главных компонент представляет собой ортогональное линейное преобразование, которое отображает данные из исходного пространство признаков в новое пространство меньшей размерности.</p>
+<p>При этом первая ось новой системы координат строится таким образом, чтобы дисперсия данных вдоль неё была бы максимальна. Вторая ось строится ортогонально первой так, чтобы дисперсия данных вдоль неё, была бы максимальной из оставшихся возможных и т.д. Первая ось называется первой главной компонентой, вторая — второй и т.д.</p>
+</section>
+</section>
+
+
+          </div>
+          
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+<h1 class="logo"><a href="../index.html">AI</a></h1>
+
+
+
+
+
+
+
+
+
+<search id="searchbox" style="display: none" role="search">
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Search"/>
+      <input type="submit" value="Искать" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script><h3>Навигация</h3>
+<p class="caption" role="heading"><span class="caption-text">Конспекты лекций</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="introduction_to_AI.html">Введение в искусственный интеллект</a></li>
+<li class="toctree-l1"><a class="reference internal" href="speech_signal.html">Речевой сигнал. Основные характеристики</a></li>
+<li class="toctree-l1"><a class="reference internal" href="linear_regression.html">Линейная регрессия</a></li>
+<li class="toctree-l1"><a class="reference internal" href="multivariate_linear_regression.html">Многомерная линейная регрессия. Работа с признаками</a></li>
+<li class="toctree-l1"><a class="reference internal" href="time_series_forecasting.html">Прогнозирование временных рядов</a></li>
+<li class="toctree-l1"><a class="reference internal" href="binary_classification.html">Бинарная классификация</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Многоклассовая классификация</a></li>
+</ul>
+
+<div class="relations">
+<h3>Related Topics</h3>
+<ul>
+  <li><a href="../index.html">Documentation overview</a><ul>
+      <li>Previous: <a href="binary_classification.html" title="предыдущая глава">Бинарная классификация</a></li>
+  </ul></li>
+</ul>
+</div>
+
+
+
+
+
+
+
+
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="footer">
+      &#169;2025, Vika.
+      
+      |
+      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 8.2.3</a>
+      &amp; <a href="https://alabaster.readthedocs.io">Alabaster 1.0.0</a>
+      
+      |
+      <a href="../_sources/topics/multi-class_classification.rst.txt"
+          rel="nofollow">Page source</a>
+    </div>
+
+    
+
+    
+  </body>
+</html>

@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+
+<html lang="ru" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Нейронные сети &#8212; документация AI 1.0</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=5ecbeea2" />
+    <link rel="stylesheet" type="text/css" href="../_static/basic.css?v=b08954a9" />
+    <link rel="stylesheet" type="text/css" href="../_static/alabaster.css?v=27fed22d" />
+    <script src="../_static/documentation_options.js?v=9ca2116e"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/translations.js?v=cd1d70c9"></script>
+    <link rel="index" title="Алфавитный указатель" href="../genindex.html" />
+    <link rel="search" title="Поиск" href="../search.html" />
+    <link rel="next" title="Проект по машинному обучению" href="../practice/project.html" />
+    <link rel="prev" title="Многоклассовая классификация" href="multi-class_classification.html" />
+   
+  <link rel="stylesheet" href="../_static/custom.css" type="text/css" />
+  
+
+  
+  
+
+  </head><body>
+  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          
+
+          <div class="body" role="main">
+            
+  <section id="id1">
+<h1>Нейронные сети<a class="headerlink" href="#id1" title="Ссылка на этот заголовок">¶</a></h1>
+<p>Нейронные сети являются подмножеством алгоритмов машинного обучения и служат основой для алгоритмов глубокого обучения. Понятие <strong>«нейронные сети»</strong> возникло при попытке смоделировать процессы, происходящие в человеческом мозге при передаче сигналов между биологическими нейронами. Нейронные сети состоят из образующих слои узлов: слой входных данных, один или несколько скрытых слоев и слой выходных данных. Каждый узел (<strong>искусственный нейрон</strong>) связан с другими узлами.</p>
+<section id="keras">
+<h2>Библиотека Keras<a class="headerlink" href="#keras" title="Ссылка на этот заголовок">¶</a></h2>
+<p><strong>Keras</strong> — открытая библиотека, написанная на языке Python и обеспечивающая взаимодействие с искусственными нейронными сетями. Keras входит в <strong>TensorFlow 2.0</strong>. Создатель библиотеки <strong>Франсуа Шолле</strong>, инженер Google, разработал Keras для того, чтобы максимально упростить процесс создания нейронных сетей. Упор был на <strong>расширяемости</strong>, <strong>модульности</strong> и <strong>минимализме</strong> с поддержкой Python.</p>
+<p>Keras включает в себя большое количество слоев и параметров: <strong>функции потерь</strong>, <strong>оптимизаторы</strong>, <strong>метрики оценки</strong> и прочее. Они используются для <strong>создания</strong>, <strong>настройки</strong>, <strong>тренировки</strong> и <strong>оценки</strong> нейронных сетей.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">tensorflow</span><span class="w"> </span><span class="kn">import</span> <span class="n">keras</span>
+</pre></div>
+</div>
+</section>
+<section id="id2">
+<h2>Виды нейронных сетей<a class="headerlink" href="#id2" title="Ссылка на этот заголовок">¶</a></h2>
+<ul class="simple">
+<li><p><strong>Нейронные сети прямого распространения</strong> (Feed forward neural networks, FFNN). Прямолинейный вид нейросетей, при котором соседние узлы слоя не связаны, а передача информации осуществляется напрямую от входного слоя к выходному.</p></li>
+<li><p><strong>Сверточные нейронные сети</strong> (Convolutional neural network, CNN). Название архитектура сети получила из-за наличия операции <strong>свёртки</strong>, суть которой в том, что каждый фрагмент изображения умножается на матрицу (<strong>ядро</strong>) свёртки поэлементно, а результат суммируется и записывается в аналогичную позицию выходного изображения.</p></li>
+<li><p><strong>Рекуррентные нейронные сети</strong> (Recurrent neural network, RNN). Используют направленную последовательность связи между узлами. В RNN результат вычислений на каждом этапе используется в качестве исходных данных для следующего. Благодаря этому, RNN могут обрабатывать <strong>серии событий во времени</strong> или <strong>последовательности</strong>.</p></li>
+<li><p><strong>LSTM</strong> (Long short-term memory) – особая разновидность архитектуры рекуррентных нейронных сетей, способная к <strong>обучению долговременным зависимостям</strong>.</p></li>
+</ul>
+</section>
+<section id="id3">
+<h2>Определение архитектуры модели Keras<a class="headerlink" href="#id3" title="Ссылка на этот заголовок">¶</a></h2>
+<p>Определим сеть Keras с одним входным слоем, одним выходным и двумя скрытыми. Размерность входного вектора устанавливается по входному тензору.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">tensorflow</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">tf</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">tensorflow.keras.layers</span><span class="w"> </span><span class="kn">import</span> <span class="n">Dense</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">tensorflow</span><span class="w"> </span><span class="kn">import</span> <span class="n">keras</span>
+
+<span class="n">model</span> <span class="o">=</span> <span class="n">Sequential</span><span class="p">()</span>
+<span class="n">model</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">Dense</span><span class="p">(</span><span class="mi">1024</span><span class="p">,</span> <span class="n">input_shape</span><span class="o">=</span><span class="p">(</span><span class="mi">3072</span><span class="p">,),</span> <span class="n">activation</span><span class="o">=</span><span class="s2">&quot;sigmoid&quot;</span><span class="p">))</span>
+<span class="n">model</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">Dense</span><span class="p">(</span><span class="mi">512</span><span class="p">,</span> <span class="n">input_shape</span><span class="o">=</span><span class="p">(</span><span class="mi">1024</span><span class="p">,),</span> <span class="n">activation</span><span class="o">=</span><span class="s2">&quot;sigmoid&quot;</span><span class="p">))</span>
+<span class="n">model</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">Dense</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">lb</span><span class="o">.</span><span class="n">classes_</span><span class="p">),</span> <span class="n">activation</span><span class="o">=</span><span class="s2">&quot;softmax&quot;</span><span class="p">))</span>
+</pre></div>
+</div>
+<p>Часто архитектуры нейронных сетей строят в виде <strong>последовательности слоев</strong>, начиная с входного и заканчивая выходным. Для описания такой модели применяется класс <strong>Sequential</strong>.</p>
+</section>
+<section id="id4">
+<h2>Термины<a class="headerlink" href="#id4" title="Ссылка на этот заголовок">¶</a></h2>
+<ul class="simple">
+<li><p><strong>Prediction or output</strong> – выход модели</p></li>
+<li><p><strong>Prediction error or loss value</strong> – ошибка прогнозирования</p></li>
+<li><p><strong>Classes</strong> – набор меток для задачи классификации</p></li>
+<li><p><strong>Binary classification</strong> – бинарная классификация (2 метки, обычно 0 и 1)</p></li>
+<li><p><strong>Multiclass classification</strong> – многоклассовая классификация</p></li>
+<li><p><strong>batch</strong> – небольшой набор образцов (обычно от 8 до 128), которые обрабатываются моделью одновременно</p></li>
+<li><p><strong>epochs</strong> – количество эпох для обучения модели (итерация по всем предоставленным данным)</p></li>
+<li><p><strong>verbose</strong> – Integer. 0, 1 или 2. Режим многословия: 0 = тихий, 1 = индикатор выполнения, 2 = одна строка за эпоху</p></li>
+<li><p><strong>optimizer</strong> – строка (имя оптимизатора)</p></li>
+<li><p><strong>loss</strong> – функция потерь</p></li>
+<li><p><strong>metrics</strong> – список метрик, которые будут оцениваться моделью во время обучения и тестирования (напр., metrics=[„accuracy’, „mse“])</p></li>
+</ul>
+</section>
+<section id="id5">
+<h2>Нейронные сети в библиотеке Keras<a class="headerlink" href="#id5" title="Ссылка на этот заголовок">¶</a></h2>
+<p><strong>Шаг 1 – определить нейронную сеть.</strong></p>
+<p>Нейронные сети определены в Keras как <strong>последовательность слоев</strong>. Контейнером для этих слоев является класс <strong>Sequential</strong>. Сначала создается экземпляр класса Sequential. Затем вы можете создавать свои слои и добавлять их в том порядке, в котором они должны быть связаны.</p>
+<p><strong>Пример:</strong>  маленькая многослойная модель персептрона с 2 входами во входном слое, 5 нейронами в скрытом слое и одним нейроном в выходном слое:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">model</span> <span class="o">=</span> <span class="n">Sequential</span><span class="p">()</span>
+<span class="n">model</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">Dense</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="n">input_dim</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">activation</span><span class="o">=</span><span class="s1">&#39;relu&#39;</span><span class="p">))</span>
+<span class="n">model</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">Dense</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>
+<span class="n">model</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">Activation</span><span class="p">(</span><span class="s1">&#39;sigmoid&#39;</span><span class="p">))</span>
+</pre></div>
+</div>
+<p><strong>Выбор функции активации</strong> наиболее важен для <strong>выходного слоя</strong>, так как он определяет формат, который будут принимать прогнозы.</p>
+<p><strong>Шаг 2 – компиляция сети</strong></p>
+<p>Как только мы определили сеть, мы должны <strong>скомпилировать</strong> ее. Для компиляции требуется указать параметры:</p>
+<ul class="simple">
+<li><p>алгоритм оптимизации, используемый для обучения сети</p></li>
+<li><p>функция потерь, используемая для оценки сети</p></li>
+</ul>
+<p><strong>Пример:</strong></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">model</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="n">optimizer</span><span class="o">=</span><span class="s1">&#39;sgd&#39;</span><span class="p">,</span> <span class="n">loss</span><span class="o">=</span><span class="s1">&#39;mse&#39;</span><span class="p">)</span>  <span class="c1"># &#39;accuracy&#39;, &#39;adam&#39;</span>
+</pre></div>
+</div>
+<p><strong>Шаг 3 – обучение сети</strong></p>
+<p>После компиляции сеть можно <strong>адаптировать</strong> (обучить). Требуется указать:</p>
+<ul class="simple">
+<li><p>обучающие данные X</p></li>
+<li><p>соответствующие выходы y</p></li>
+</ul>
+<p><strong>Пример:</strong></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">history</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X_train</span><span class="p">,</span> <span class="n">y_train</span><span class="p">,</span> <span class="n">batch_size</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">epochs</span><span class="o">=</span><span class="mi">100</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>Шаг 4 – оценка сети</strong></p>
+<p>Можно оценить производительность сети по <strong>отдельному тестовому набору</strong>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">loss</span><span class="p">,</span> <span class="n">accuracy</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">evaluate</span><span class="p">(</span><span class="n">X_val</span><span class="p">,</span> <span class="n">y_val</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>Шаг 5 – прогноз</strong></p>
+<p>Сеть может быть использована для предсказания новых данных:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">y_pred_test</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">X_test</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">((</span><span class="n">y_pred_test</span> <span class="o">==</span> <span class="n">y_test</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">())</span>
+</pre></div>
+</div>
+</section>
+<section id="id6">
+<h2>Параметры в Keras<a class="headerlink" href="#id6" title="Ссылка на этот заголовок">¶</a></h2>
+<p><strong>Optimizers:</strong></p>
+<ul class="simple">
+<li><p>SGD</p></li>
+<li><p>RMSprop</p></li>
+<li><p>Adam</p></li>
+</ul>
+<p><strong>Losses:</strong></p>
+<ul class="simple">
+<li><p>CategoricalCrossentropy - создает массив one-hot, содержащий вероятное совпадение для каждой категории.</p></li>
+<li><p>SparseCategoricalCrossentropy - создает индекс категории наиболее вероятного соответствия.</p></li>
+<li><p>BinaryCrossentropy</p></li>
+<li><p>MeanSquaredError</p></li>
+</ul>
+<p><strong>Metrics:</strong></p>
+<ul class="simple">
+<li><p>CategoricalAccuracy</p></li>
+<li><p>SparseCategoricalAccuracy</p></li>
+<li><p>BinaryAccuracy</p></li>
+<li><p>AUC</p></li>
+<li><p>Precision</p></li>
+<li><p>Recall</p></li>
+</ul>
+</section>
+<section id="id7">
+<h2>Определение нейронной сети для задачи <strong>регрессии</strong><a class="headerlink" href="#id7" title="Ссылка на этот заголовок">¶</a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">build_model</span><span class="p">():</span>
+    <span class="n">model</span> <span class="o">=</span> <span class="n">keras</span><span class="o">.</span><span class="n">Sequential</span><span class="p">([</span>
+        <span class="n">layers</span><span class="o">.</span><span class="n">Dense</span><span class="p">(</span><span class="mi">64</span><span class="p">,</span> <span class="n">activation</span><span class="o">=</span><span class="s2">&quot;relu&quot;</span><span class="p">),</span>
+        <span class="n">layers</span><span class="o">.</span><span class="n">Dense</span><span class="p">(</span><span class="mi">64</span><span class="p">,</span> <span class="n">activation</span><span class="o">=</span><span class="s2">&quot;relu&quot;</span><span class="p">),</span>
+        <span class="n">layers</span><span class="o">.</span><span class="n">Dense</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+    <span class="p">])</span>
+<span class="n">model</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="n">optimizer</span><span class="o">=</span><span class="s2">&quot;rmsprop&quot;</span><span class="p">,</span> <span class="n">loss</span><span class="o">=</span><span class="s2">&quot;mse&quot;</span><span class="p">,</span> <span class="n">metrics</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;mae&quot;</span><span class="p">])</span>
+<span class="k">return</span> <span class="n">model</span>
+</pre></div>
+</div>
+</section>
+<section id="id8">
+<h2>Определение нейронной сети для <strong>бинарной классификации</strong><a class="headerlink" href="#id8" title="Ссылка на этот заголовок">¶</a></h2>
+<p>Промежуточные слои используют функцию активации <strong>relu</strong>, а конечный слой использует <strong>sigmoid</strong>, чтобы вывести вероятность (от 0 до 1).</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">tensorflow</span><span class="w"> </span><span class="kn">import</span> <span class="n">keras</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">tensorflow.keras</span><span class="w"> </span><span class="kn">import</span> <span class="n">layers</span>
+
+<span class="n">model</span> <span class="o">=</span> <span class="n">keras</span><span class="o">.</span><span class="n">Sequential</span> <span class="p">([</span>
+    <span class="n">layers</span><span class="o">.</span><span class="n">Dense</span><span class="p">(</span><span class="mi">16</span><span class="p">,</span> <span class="n">activation</span><span class="o">=</span><span class="s2">&quot;relu&quot;</span><span class="p">),</span>
+    <span class="n">layers</span><span class="o">.</span><span class="n">Dense</span><span class="p">(</span><span class="mi">16</span><span class="p">,</span> <span class="n">activation</span><span class="o">=</span><span class="s2">&quot;relu&quot;</span><span class="p">),</span>
+    <span class="n">layers</span><span class="o">.</span><span class="n">Dense</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">activation</span><span class="o">=</span><span class="s2">&quot;sigmoid&quot;</span><span class="p">)</span>
+<span class="p">])</span>
+
+<span class="n">model</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="n">optimizer</span><span class="o">=</span><span class="s2">&quot;rmsprop&quot;</span><span class="p">,</span>
+            <span class="n">loss</span><span class="o">=</span><span class="s2">&quot;binary crossentropy&quot;</span><span class="p">,</span>
+            <span class="n">metrics</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;accuracy&quot;</span><span class="p">])</span>
+
+<span class="n">model</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">x_train</span><span class="p">,</span> <span class="n">y_train</span><span class="p">,</span> <span class="n">epochs</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">batch_size</span><span class="o">=</span><span class="mi">512</span><span class="p">)</span>
+<span class="n">results</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">evaluate</span><span class="p">(</span><span class="n">x_test</span><span class="p">,</span> <span class="n">y_test</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="id9">
+<h2>Рекомендованная литература<a class="headerlink" href="#id9" title="Ссылка на этот заголовок">¶</a></h2>
+<ul class="simple">
+<li><p><a class="reference external" href="https://github.com/fchollet/deep-learning-with-python-notebooks">https://github.com/fchollet/deep-learning-with-python-notebooks</a></p></li>
+<li><p><a class="reference external" href="https://drive.google.com/file/d/1ngwLfnYeRi_2EVBli_Ed0-nXToRw-bno/view?usp=sharing">https://drive.google.com/file/d/1ngwLfnYeRi_2EVBli_Ed0-nXToRw-bno/view?usp=sharing</a></p></li>
+</ul>
+</section>
+</section>
+
+
+          </div>
+          
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+<h1 class="logo"><a href="../index.html">AI</a></h1>
+
+
+
+
+
+
+
+
+
+<search id="searchbox" style="display: none" role="search">
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Search"/>
+      <input type="submit" value="Искать" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script><h3>Навигация</h3>
+<p class="caption" role="heading"><span class="caption-text">Конспекты лекций</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="introduction_to_AI.html">Введение в искусственный интеллект</a></li>
+<li class="toctree-l1"><a class="reference internal" href="speech_signal.html">Речевой сигнал. Основные характеристики</a></li>
+<li class="toctree-l1"><a class="reference internal" href="linear_regression.html">Линейная регрессия</a></li>
+<li class="toctree-l1"><a class="reference internal" href="multivariate_linear_regression.html">Многомерная линейная регрессия. Работа с признаками</a></li>
+<li class="toctree-l1"><a class="reference internal" href="time_series_forecasting.html">Прогнозирование временных рядов</a></li>
+<li class="toctree-l1"><a class="reference internal" href="binary_classification.html">Бинарная классификация</a></li>
+<li class="toctree-l1"><a class="reference internal" href="multi-class_classification.html">Многоклассовая классификация</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Нейронные сети</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Практические занятия</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../practice/project.html">Проект по машинному обучению</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../practice/practice02.html">Работа с аудиоданными</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../practice/practice03.html">Линейная регрессия, регуляризация, подбор параметров</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../practice/practice04.html">Линейная регрессия и сравнение моделей</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../practice/practice05.html">Визуализация, регрессия и прогнозирование временных рядов</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../practice/practice06.html">Контрольная работа №1</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../practice/practice07.html">Классификация, сравнение моделей и работа с речевыми данными</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../practice/practice08.html">Классификация изображений с использованием нейронных сетей</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../practice/practice09.html">Многоклассовая классификация и распознавание образов</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../practice/practice10.html">Контрольная работа №2</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../practice/practice11.html">Нейронные сети, сравнение с классическими моделями</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../practice/practice12.html">Оптимизация нейронных сетей для распознавания цифр и изображений</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../practice/practice14.html">Кластеризация изображений и объектов: методы, применение и анализ качества</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../practice/practice15.html">Контрольная работа №3: Индивидуальные задания</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../practice/practice16.html">Применение моделей YOLO для детекции и сегментации изображений</a></li>
+</ul>
+
+<div class="relations">
+<h3>Related Topics</h3>
+<ul>
+  <li><a href="../index.html">Documentation overview</a><ul>
+      <li>Previous: <a href="multi-class_classification.html" title="предыдущая глава">Многоклассовая классификация</a></li>
+      <li>Next: <a href="../practice/project.html" title="следующая глава">Проект по машинному обучению</a></li>
+  </ul></li>
+</ul>
+</div>
+
+
+
+
+
+
+
+
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="footer">
+      &#169;2025, Vika.
+      
+      |
+      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 8.2.3</a>
+      &amp; <a href="https://alabaster.readthedocs.io">Alabaster 1.0.0</a>
+      
+      |
+      <a href="../_sources/topics/neural_networks.rst.txt"
+          rel="nofollow">Page source</a>
+    </div>
+
+    
+
+    
+  </body>
+</html>

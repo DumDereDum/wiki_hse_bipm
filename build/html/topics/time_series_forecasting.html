@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+
+<html lang="ru" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Прогнозирование временных рядов &#8212; документация AI 1.0</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=5ecbeea2" />
+    <link rel="stylesheet" type="text/css" href="../_static/basic.css?v=b08954a9" />
+    <link rel="stylesheet" type="text/css" href="../_static/alabaster.css?v=27fed22d" />
+    <script src="../_static/documentation_options.js?v=9ca2116e"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/translations.js?v=cd1d70c9"></script>
+    <link rel="index" title="Алфавитный указатель" href="../genindex.html" />
+    <link rel="search" title="Поиск" href="../search.html" />
+    <link rel="next" title="Бинарная классификация" href="binary_classification.html" />
+    <link rel="prev" title="Многомерная линейная регрессия. Работа с признаками" href="multivariate_linear_regression.html" />
+   
+  <link rel="stylesheet" href="../_static/custom.css" type="text/css" />
+  
+
+  
+  
+
+  </head><body>
+  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          
+
+          <div class="body" role="main">
+            
+  <section id="id1">
+<h1>Прогнозирование временных рядов<a class="headerlink" href="#id1" title="Ссылка на этот заголовок">¶</a></h1>
+<section id="id2">
+<h2>Временной ряд<a class="headerlink" href="#id2" title="Ссылка на этот заголовок">¶</a></h2>
+<p><strong>Временной ряд</strong> — значения меняющихся во времени признаков, полученные в некоторые моменты времени. Например количество заболевших, выручка магазина, прогноз погоды, курс акций и т.п.</p>
+<p><strong>Примеры:</strong></p>
+<ul class="simple">
+<li><p>Прогноз погоды на 5 дней вперед</p></li>
+<li><p>Прогноз прибыли магазина на месяц вперед</p></li>
+<li><p>Прогноз заболевших на день вперед</p></li>
+</ul>
+</section>
+<section id="id3">
+<h2>Прогнозирование рядов<a class="headerlink" href="#id3" title="Ссылка на этот заголовок">¶</a></h2>
+<p><strong>Прогнозирование временных рядов</strong> заключается в построении модели для предсказания будущих событий основываясь на известных событий прошлого, предсказания будущих данных до того как они будут измерены. Типичный пример — предсказание цены открытия биржи основываясь на предыдущей её деятельности, или прогнозирование числа заболевших.</p>
+</section>
+<section id="id4">
+<h2>Построение прогноза<a class="headerlink" href="#id4" title="Ссылка на этот заголовок">¶</a></h2>
+<p>Пусть требуется построить прогноз на <strong>H</strong> шагов вперед.</p>
+<p><strong>Алгоритм</strong>
+Предполагается, что построением каждого прогноза в рамках горизонта прогнозирования должна заниматься своя модель. Тем самым создается H моделей прогнозирования для каждого момента времени t₀ ≤ t ≤ t₀ + H − 1.</p>
+<p><strong>Признаковое описание</strong> – история ряда до момента времени t₀ − 1, причем признаки одни и те же для каждой модели.</p>
+<p><strong>Целевая метка</strong> – значение yₜ.</p>
+</section>
+<section id="id5">
+<h2>Модели для нескольких временных рядов<a class="headerlink" href="#id5" title="Ссылка на этот заголовок">¶</a></h2>
+<p><strong>Задача</strong> - спрогнозировать сразу большое количество временных рядов.</p>
+<p><strong>Примеры:</strong></p>
+<ul class="simple">
+<li><p>Предсказание температуры для различных регионов/городов</p></li>
+<li><p>Предсказания уровня продаж для различных типов товаров (масло/картофель/мясо)</p></li>
+<li><p>Предсказание числа заболевших для разных городов</p></li>
+</ul>
+<p><strong>Проблема:</strong></p>
+<ul class="simple">
+<li><p>Модель на каждый временной ряд – слишком много ресурсов</p></li>
+<li><p>Мало моделей – плохие предсказания для каждого ряда по отдельности</p></li>
+</ul>
+<p><strong>Идея:</strong> создавать модели не для каждого временного ряда, а для группы временных рядов. Иначе говоря, разделить объекты на категории, и для каждой категории создавать отдельную модель.</p>
+</section>
+<section id="id6">
+<h2>Прогнозирование числа заболевших<a class="headerlink" href="#id6" title="Ссылка на этот заголовок">¶</a></h2>
+<p><strong>Файл time_series_covid19_confirmed_global.csv</strong> - файл содержит данные о подтвержденных случаях COVID-19 по всему миру</p>
+<p>Данные собраны из различных источников, включая:
+- Всемирную организацию здравоохранения (ВОЗ)
+- Центр по контролю и профилактике заболеваний Китая (CCDC)
+- Министерства здравоохранения различных стран
+- Европейский центр по профилактике и контролю заболеваний (ECDC)</p>
+</section>
+<section id="id7">
+<h2>Метод скользящего окна<a class="headerlink" href="#id7" title="Ссылка на этот заголовок">¶</a></h2>
+<p><strong>Метод скользящего окна</strong> — алгоритм трансформации, позволяющий сформировать из членов временного ряда набор данных, который может служить обучающим множеством для построения модели прогнозирования.</p>
+<p>Под <strong>окном</strong> в данном случае понимается временной интервал, содержащий набор значений, которые используются для формирования обучающего примера. В процессе работы алгоритма окно смещается по временной последовательности на единицу наблюдения, и каждое положение окна образует один пример.</p>
+</section>
+<section id="id8">
+<h2>Пример метода скользящего окна<a class="headerlink" href="#id8" title="Ссылка на этот заголовок">¶</a></h2>
+<p>Например, если еженедельно поступают данные о продажах в течение 50 недель и установлено окно в 5 недель, то в первом примере используются данные с 1 по 5 неделю, а целевым значением будут данные за 6-ю неделю. Во втором случае используются данные со 2 по 6 неделю, а в качестве целевого значения берутся данные за 7-ю и т.д.</p>
+</section>
+<section id="id9">
+<h2>Метрики качества моделей прогнозирования временного ряда<a class="headerlink" href="#id9" title="Ссылка на этот заголовок">¶</a></h2>
+<ul class="simple">
+<li><p><strong>Средняя квадратичная ошибка (MSE):</strong> MSE = (1/n) * Σ(yᵢ - ŷᵢ)²</p></li>
+<li><p><strong>Средняя абсолютная ошибка (MAE):</strong> MAE = (1/n) * Σ|yᵢ - ŷᵢ|</p></li>
+<li><p><strong>Средняя абсолютная ошибка в процентах (MAPE):</strong> MAPE = (1/n) * Σ|(yᵢ - ŷᵢ)/yᵢ| * 100%</p></li>
+</ul>
+<p><strong>Алгоритм работы:</strong></p>
+<ol class="arabic simple">
+<li><p>Загружаем временной ряд</p></li>
+<li><p>Применяем метод скользящего окна для создания обучающих примеров</p></li>
+<li><p>Разделяем данные на обучающую и тестовую выборки</p></li>
+<li><p>Обучаем модель регрессии</p></li>
+<li><p>Делаем прогноз</p></li>
+<li><p>Оцениваем качество с помощью метрик</p></li>
+</ol>
+</section>
+</section>
+
+
+          </div>
+          
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+<h1 class="logo"><a href="../index.html">AI</a></h1>
+
+
+
+
+
+
+
+
+
+<search id="searchbox" style="display: none" role="search">
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Search"/>
+      <input type="submit" value="Искать" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script><h3>Навигация</h3>
+<p class="caption" role="heading"><span class="caption-text">Конспекты лекций</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="introduction_to_AI.html">Введение в искусственный интеллект</a></li>
+<li class="toctree-l1"><a class="reference internal" href="speech_signal.html">Речевой сигнал. Основные характеристики</a></li>
+<li class="toctree-l1"><a class="reference internal" href="linear_regression.html">Линейная регрессия</a></li>
+<li class="toctree-l1"><a class="reference internal" href="multivariate_linear_regression.html">Многомерная линейная регрессия. Работа с признаками</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Прогнозирование временных рядов</a></li>
+<li class="toctree-l1"><a class="reference internal" href="binary_classification.html">Бинарная классификация</a></li>
+<li class="toctree-l1"><a class="reference internal" href="multi-class_classification.html">Многоклассовая классификация</a></li>
+</ul>
+
+<div class="relations">
+<h3>Related Topics</h3>
+<ul>
+  <li><a href="../index.html">Documentation overview</a><ul>
+      <li>Previous: <a href="multivariate_linear_regression.html" title="предыдущая глава">Многомерная линейная регрессия. Работа с признаками</a></li>
+      <li>Next: <a href="binary_classification.html" title="следующая глава">Бинарная классификация</a></li>
+  </ul></li>
+</ul>
+</div>
+
+
+
+
+
+
+
+
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="footer">
+      &#169;2025, Vika.
+      
+      |
+      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 8.2.3</a>
+      &amp; <a href="https://alabaster.readthedocs.io">Alabaster 1.0.0</a>
+      
+      |
+      <a href="../_sources/topics/time_series_forecasting.rst.txt"
+          rel="nofollow">Page source</a>
+    </div>
+
+    
+
+    
+  </body>
+</html>

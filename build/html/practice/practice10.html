@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+
+<html lang="ru" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Контрольная работа №2 &#8212; документация AI 1.0</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=5ecbeea2" />
+    <link rel="stylesheet" type="text/css" href="../_static/basic.css?v=b08954a9" />
+    <link rel="stylesheet" type="text/css" href="../_static/alabaster.css?v=27fed22d" />
+    <script src="../_static/documentation_options.js?v=9ca2116e"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/translations.js?v=cd1d70c9"></script>
+    <link rel="index" title="Алфавитный указатель" href="../genindex.html" />
+    <link rel="search" title="Поиск" href="../search.html" />
+    <link rel="next" title="Нейронные сети, сравнение с классическими моделями" href="practice11.html" />
+    <link rel="prev" title="Многоклассовая классификация и распознавание образов" href="practice09.html" />
+   
+  <link rel="stylesheet" href="../_static/custom.css" type="text/css" />
+  
+
+  
+  
+
+  </head><body>
+  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          
+
+          <div class="body" role="main">
+            
+  <section id="o2">
+<h1>Контрольная работа №2<a class="headerlink" href="#o2" title="Ссылка на этот заголовок">¶</a></h1>
+<section id="raintomorrow">
+<h2>1. (4 балла) Прогноз осадков (RainTomorrow)<a class="headerlink" href="#raintomorrow" title="Ссылка на этот заголовок">¶</a></h2>
+<p><strong>Задача:</strong></p>
+<p>Определить, будет ли дождь завтра (<cite>RainTomorrow</cite>), основываясь на характеристиках погоды (ветер, облачность и др.).</p>
+<p><strong>Датасет:</strong></p>
+<p><a class="reference external" href="https://drive.google.com/file/d/16EKUua6hEb7_Pd03jLsyrIBsXEXATKVF/view?usp=sharing">Скачать датасет погоды</a></p>
+<p><strong>Требования:</strong></p>
+<ul class="simple">
+<li><p>Использовать не менее пяти стандартных классификаторов (например: LogisticRegression, RandomForest, SVC, DecisionTree, GaussianNB, KNeighbors и др.) и LAMA (LightAutoML).</p></li>
+<li><p>Провести сравнение всех моделей по трем показателям качества (например: Accuracy, ROC AUC, F1-score).</p></li>
+<li><p>Сделать выводы по сравнению стандартных моделей и LAMA.</p></li>
+<li><p>Добиться Accuracy не менее 80%.</p></li>
+</ul>
+</section>
+<section id="id2">
+<h2>2. (3 балла) Классификация изображений: пицца или не пицца<a class="headerlink" href="#id2" title="Ссылка на этот заголовок">¶</a></h2>
+<p><strong>Задача:</strong></p>
+<p>Построить модель бинарной классификации — определить, изображена ли на картинке пицца.</p>
+<p><strong>Датасет:</strong></p>
+<p><a class="reference external" href="https://drive.google.com/drive/folders/1PGQmYOt2jLkTJ0qfpN41aTp6AJFzicUZ?usp=sharing">Скачать датасет еды</a></p>
+<p><strong>Требования:</strong></p>
+<ul class="simple">
+<li><p>Для извлечения признаков из изображений использовать MobileNet (предобученная сверточная сеть).</p></li>
+<li><p>Использовать не менее трёх стандартных классификаторов (например: LogisticRegression, RandomForest, SVC и др.) и LAMA.</p></li>
+<li><p>Оценить качество по не менее чем 3 метрикам (Accuracy, ROC AUC, F1-score или др.).</p></li>
+<li><p>Сделать выводы по сравнению моделей.</p></li>
+<li><p>Добиться Accuracy не менее 80%.</p></li>
+</ul>
+</section>
+<section id="id4">
+<h2>3. (3 балла) Многоклассовая классификация: виды обезьян<a class="headerlink" href="#id4" title="Ссылка на этот заголовок">¶</a></h2>
+<p><strong>Задача:</strong></p>
+<p>Построить модель для распознавания вида обезьяны по изображению (многоклассовая классификация).</p>
+<p><strong>Датасет:</strong></p>
+<p><a class="reference external" href="https://drive.google.com/drive/folders/1F-aTFzY6opxVN3DIqeOgnA3oeYtXfkj0?usp=sharing">Скачать датасет обезьян</a></p>
+<p><strong>Требования:</strong></p>
+<ul class="simple">
+<li><p>Для каждого класса выделить 80% изображений для train, 20% — для test.</p></li>
+<li><p>Для извлечения признаков использовать MobileNet.</p></li>
+<li><p>Использовать не менее трёх стандартных классификаторов (например: LogisticRegression, RandomForest, SVC и др.) и LAMA.</p></li>
+<li><p>Оценить качество по F1-макро (и/или micro) и другим метрикам, если необходимо.</p></li>
+<li><p>Требуемое качество: F1-мера не менее 85%.</p></li>
+<li><p>Сделать выводы по сравнению моделей.</p></li>
+</ul>
+<p><strong>Оформление и сдача:</strong></p>
+<ul class="simple">
+<li><p>Скомпилированные Jupyter-ноутбуки формата <cite>ФИО_группа.ipynb</cite> загрузить до 15:30 в <a class="reference external" href="https://drive.google.com/drive/folders/1kAMe5m5GEwvCSO97alcxchVFuLKT9j9a?usp=sharing">папку</a></p></li>
+</ul>
+</section>
+</section>
+
+
+          </div>
+          
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+<h1 class="logo"><a href="../index.html">AI</a></h1>
+
+
+
+
+
+
+
+
+
+<search id="searchbox" style="display: none" role="search">
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Search"/>
+      <input type="submit" value="Искать" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script><h3>Навигация</h3>
+<p class="caption" role="heading"><span class="caption-text">Конспекты лекций</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../topics/introduction_to_AI.html">Введение в искусственный интеллект</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../topics/speech_signal.html">Речевой сигнал. Основные характеристики</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../topics/linear_regression.html">Линейная регрессия</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../topics/multivariate_linear_regression.html">Многомерная линейная регрессия. Работа с признаками</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../topics/time_series_forecasting.html">Прогнозирование временных рядов</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../topics/binary_classification.html">Бинарная классификация</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../topics/multi-class_classification.html">Многоклассовая классификация</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Практические занятия</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="project.html">Проект по машинному обучению</a></li>
+<li class="toctree-l1"><a class="reference internal" href="practice02.html">Работа с аудиоданными</a></li>
+<li class="toctree-l1"><a class="reference internal" href="practice03.html">Линейная регрессия, регуляризация, подбор параметров</a></li>
+<li class="toctree-l1"><a class="reference internal" href="practice04.html">Линейная регрессия и сравнение моделей</a></li>
+<li class="toctree-l1"><a class="reference internal" href="practice05.html">Визуализация, регрессия и прогнозирование временных рядов</a></li>
+<li class="toctree-l1"><a class="reference internal" href="practice06.html">Контрольная работа №1</a></li>
+<li class="toctree-l1"><a class="reference internal" href="practice07.html">Классификация, сравнение моделей и работа с речевыми данными</a></li>
+<li class="toctree-l1"><a class="reference internal" href="practice08.html">Классификация изображений с использованием нейронных сетей</a></li>
+<li class="toctree-l1"><a class="reference internal" href="practice09.html">Многоклассовая классификация и распознавание образов</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Контрольная работа №2</a></li>
+<li class="toctree-l1"><a class="reference internal" href="practice11.html">Нейронные сети, сравнение с классическими моделями</a></li>
+<li class="toctree-l1"><a class="reference internal" href="practice12.html">Оптимизация нейронных сетей для распознавания цифр и изображений</a></li>
+<li class="toctree-l1"><a class="reference internal" href="practice14.html">Кластеризация изображений и объектов: методы, применение и анализ качества</a></li>
+<li class="toctree-l1"><a class="reference internal" href="practice15.html">Контрольная работа №3: Индивидуальные задания</a></li>
+<li class="toctree-l1"><a class="reference internal" href="practice16.html">Применение моделей YOLO для детекции и сегментации изображений</a></li>
+</ul>
+
+<div class="relations">
+<h3>Related Topics</h3>
+<ul>
+  <li><a href="../index.html">Documentation overview</a><ul>
+      <li>Previous: <a href="practice09.html" title="предыдущая глава">Многоклассовая классификация и распознавание образов</a></li>
+      <li>Next: <a href="practice11.html" title="следующая глава">Нейронные сети, сравнение с классическими моделями</a></li>
+  </ul></li>
+</ul>
+</div>
+
+
+
+
+
+
+
+
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="footer">
+      &#169;2025, Vika.
+      
+      |
+      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 8.2.3</a>
+      &amp; <a href="https://alabaster.readthedocs.io">Alabaster 1.0.0</a>
+      
+      |
+      <a href="../_sources/practice/practice10.rst.txt"
+          rel="nofollow">Page source</a>
+    </div>
+
+    
+
+    
+  </body>
+</html>

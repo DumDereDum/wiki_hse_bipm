@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+
+<html lang="ru" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Сегментация, детекция &#8212; документация AI 1.0</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=5ecbeea2" />
+    <link rel="stylesheet" type="text/css" href="../_static/basic.css?v=b08954a9" />
+    <link rel="stylesheet" type="text/css" href="../_static/alabaster.css?v=27fed22d" />
+    <script src="../_static/documentation_options.js?v=9ca2116e"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/translations.js?v=cd1d70c9"></script>
+    <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <link rel="index" title="Алфавитный указатель" href="../genindex.html" />
+    <link rel="search" title="Поиск" href="../search.html" />
+    <link rel="next" title="Проект по машинному обучению" href="../practice/project.html" />
+    <link rel="prev" title="Кластеризация" href="clustering.html" />
+   
+  <link rel="stylesheet" href="../_static/custom.css" type="text/css" />
+  
+
+  
+  
+
+  </head><body>
+  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          
+
+          <div class="body" role="main">
+            
+  <section id="id1">
+<h1>Сегментация, детекция<a class="headerlink" href="#id1" title="Ссылка на этот заголовок">¶</a></h1>
+<p><strong>Сегментации (segmentation)</strong> — задача, в которой на вход модели подаётся изображение, а на выходе для каждого пикселя определяется метка принадлежности этого пикселя к определённой категории (например, объект, фон, граница).</p>
+<p><strong>Детекция (detection)</strong> — задача, в рамках которой необходимо выделить несколько объектов на изображении посредством нахождения координат их ограничивающих рамок и классификации этих ограничивающих рамок из множества заранее известных классов.</p>
+<section id="id2">
+<h2>Виды сегментации<a class="headerlink" href="#id2" title="Ссылка на этот заголовок">¶</a></h2>
+<p>Сегментация изображения при помощи глубокого обучения заключается в использовании модели для присвоения класса каждому пикселю изображения, тем самым разделяя изображение на разные зоны (например, «фон» и «передний план» или «дорога», «автомобиль» и «тротуар»). Существует два различных варианта сегментации изображений:</p>
+<ul class="simple">
+<li><p><strong>Семантическая сегментация</strong> (Semantic segmentation), при которой каждый пиксель независимо классифицируется в семантическую категория, например «кошка». Если на изображении есть две кошки, все соответствующие пиксели сопоставляются с одной и той же общей категорией «кошка».</p></li>
+<li><p><strong>Сегментация экземпляров</strong> (Instance segmentation), которая направлена не только на классификацию пикселей изображения по категориям, но и на анализ отдельных экземпляров объектов. На изображении с двумя кошками сегментация экземпляра будет рассматривать «кошку 1» и «кошку 2» как два отдельных класса пикселей.</p></li>
+</ul>
+</section>
+<section id="semantic-segmentation">
+<h2>Semantic segmentation<a class="headerlink" href="#semantic-segmentation" title="Ссылка на этот заголовок">¶</a></h2>
+<ul class="simple">
+<li><p><strong>Input:</strong> Image (RGB, RGBD, etc.)</p></li>
+<li><p><strong>Output:</strong> A set of binary masks: one per object type</p></li>
+</ul>
+</section>
+<section id="jaccard-index">
+<h2>Jaccard index<a class="headerlink" href="#jaccard-index" title="Ссылка на этот заголовок">¶</a></h2>
+<p>Jaccard index is another name for <strong>IoU</strong></p>
+<div class="math notranslate nohighlight">
+\[IoU = \frac{Area\ of\ Overlap}{Area\ of\ Union} = \frac{|A \cap B|}{|A \cup B|}\]</div>
+</section>
+<section id="jaccard-index-probabilities">
+<h2>Jaccard index: probabilities<a class="headerlink" href="#jaccard-index-probabilities" title="Ссылка на этот заголовок">¶</a></h2>
+<ul class="simple">
+<li><p>Jaccard index for binary masks is not differentiable</p></li>
+<li><p>The model predicts foreground probability for each pixel</p></li>
+<li><p>Compute expectation of intersection and union!</p></li>
+</ul>
+</section>
+<section id="dice-coefficient">
+<h2>Dice coefficient<a class="headerlink" href="#dice-coefficient" title="Ссылка на этот заголовок">¶</a></h2>
+<p><strong>Коэффициент Дайса (Dice coefficient)</strong> — показывает меру сходства — в данном случае, показывающий меру площади правильно отмеченных сегментов (отношение площади пересечения к площади объединения). X — предсказание, Y — правильно размеченная маска на текущем объекте. || означает мощность множества X (количество элементов в этом множестве) и ∩ для пересечения между X и Y.</p>
+</section>
+<section id="id3">
+<h2>Детекция метрики качества<a class="headerlink" href="#id3" title="Ссылка на этот заголовок">¶</a></h2>
+<p><strong>IoU (Intersection over Union)</strong> – отношение площадей ограничивающих рамок. Чтобы найти IoU надо площадь пересечения двух областей разделить на общую площадь регионов.</p>
+</section>
+<section id="yolo">
+<h2>Модель YOLO (детекция)<a class="headerlink" href="#yolo" title="Ссылка на этот заголовок">¶</a></h2>
+<p><strong>YOLO (You Only Look Once)</strong> — это одна из наиболее известных моделей для обнаружения объектов на изображениях в реальном времени. Она основана на сверточных нейронных сетях и позволяет достичь высокой скорости обработки без ущерба точности. YOLO разделяет изображение на сетку ячеек и каждая ячейка предсказывает границы и классы объектов, содержащихся внутри нее.</p>
+<p><a class="reference external" href="https://docs.ultralytics.com/ru/models/yolo-world/">https://docs.ultralytics.com/ru/models/yolo-world/</a></p>
+</section>
+<section id="id4">
+<h2>Модель YOLO (сегментация)<a class="headerlink" href="#id4" title="Ссылка на этот заголовок">¶</a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">ultralytics</span><span class="w"> </span><span class="kn">import</span> <span class="n">YOLO</span>
+<span class="c1"># Load a model</span>
+<span class="n">model_n</span> <span class="o">=</span> <span class="n">YOLO</span><span class="p">(</span><span class="s2">&quot;yolol1n-seg.pt&quot;</span><span class="p">)</span> <span class="c1"># load a pretrained model (recommended for training)</span>
+<span class="n">model_m</span> <span class="o">=</span> <span class="n">YOLO</span><span class="p">(</span><span class="s2">&quot;yolol1m-seg.pt&quot;</span><span class="p">)</span>
+
+<span class="o">%</span><span class="n">cd</span> <span class="p">{</span><span class="n">ROOT</span><span class="p">}</span>
+<span class="n">yolo</span> <span class="n">task</span><span class="o">=</span><span class="n">segment</span> <span class="n">mode</span><span class="o">=</span><span class="n">predict</span> <span class="n">model</span><span class="o">=</span><span class="n">yolo11n</span><span class="o">-</span><span class="n">seg</span><span class="o">.</span><span class="n">pt</span> <span class="n">conf</span><span class="o">=</span><span class="mf">0.25</span> <span class="n">source</span><span class="o">=/</span><span class="n">content</span><span class="o">/</span><span class="n">gdrive</span><span class="o">/</span><span class="n">MyDrive</span><span class="o">/</span><span class="n">tmp</span><span class="o">/</span><span class="n">yolo</span><span class="o">/</span><span class="n">source</span><span class="o">/</span><span class="n">image_2</span><span class="o">.</span><span class="n">jpg</span> <span class="n">save</span><span class="o">=</span><span class="n">true</span>
+
+<span class="o">%</span><span class="n">cd</span> <span class="p">{</span><span class="n">ROOT</span><span class="p">}</span>
+<span class="n">yolo</span> <span class="n">task</span><span class="o">=</span><span class="n">segment</span> <span class="n">mode</span><span class="o">=</span><span class="n">predict</span> <span class="n">model</span><span class="o">=</span><span class="n">yolollm</span><span class="o">-</span><span class="n">seg</span><span class="o">.</span><span class="n">pt</span> <span class="n">conf</span><span class="o">=</span><span class="mf">0.25</span> <span class="n">source</span><span class="o">=</span> <span class="o">/</span><span class="n">content</span><span class="o">/</span><span class="n">gdrive</span><span class="o">/</span><span class="n">MyDrive</span><span class="o">/</span><span class="n">tmp</span><span class="o">/</span><span class="n">yolo</span><span class="o">/</span><span class="n">source</span><span class="o">/</span><span class="n">image</span> <span class="mf">2.</span><span class="n">jpg</span> <span class="n">save</span><span class="o">=</span><span class="n">true</span>
+</pre></div>
+</div>
+<p><a class="reference external" href="https://docs.ultralytics.com/ru/tasks/segment/">https://docs.ultralytics.com/ru/tasks/segment/</a></p>
+</section>
+</section>
+
+
+          </div>
+          
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+<h1 class="logo"><a href="../index.html">AI</a></h1>
+
+
+
+
+
+
+
+
+
+<search id="searchbox" style="display: none" role="search">
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Search"/>
+      <input type="submit" value="Искать" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script><h3>Навигация</h3>
+<p class="caption" role="heading"><span class="caption-text">Конспекты лекций</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="introduction_to_AI.html">Введение в искусственный интеллект</a></li>
+<li class="toctree-l1"><a class="reference internal" href="speech_signal.html">Речевой сигнал. Основные характеристики</a></li>
+<li class="toctree-l1"><a class="reference internal" href="linear_regression.html">Линейная регрессия</a></li>
+<li class="toctree-l1"><a class="reference internal" href="multivariate_linear_regression.html">Многомерная линейная регрессия. Работа с признаками</a></li>
+<li class="toctree-l1"><a class="reference internal" href="time_series_forecasting.html">Прогнозирование временных рядов</a></li>
+<li class="toctree-l1"><a class="reference internal" href="binary_classification.html">Бинарная классификация</a></li>
+<li class="toctree-l1"><a class="reference internal" href="multi-class_classification.html">Многоклассовая классификация</a></li>
+<li class="toctree-l1"><a class="reference internal" href="neural_networks.html">Нейронные сети</a></li>
+<li class="toctree-l1"><a class="reference internal" href="convolutional_neural_networks.html">Сверточные нейронные сети</a></li>
+<li class="toctree-l1"><a class="reference internal" href="clustering.html">Кластеризация</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Сегментация, детекция</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Практические занятия</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../practice/project.html">Проект по машинному обучению</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../practice/practice02.html">Работа с аудиоданными</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../practice/practice03.html">Линейная регрессия, регуляризация, подбор параметров</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../practice/practice04.html">Линейная регрессия и сравнение моделей</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../practice/practice05.html">Визуализация, регрессия и прогнозирование временных рядов</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../practice/practice06.html">Контрольная работа №1</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../practice/practice07.html">Классификация, сравнение моделей и работа с речевыми данными</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../practice/practice08.html">Классификация изображений с использованием нейронных сетей</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../practice/practice09.html">Многоклассовая классификация и распознавание образов</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../practice/practice10.html">Контрольная работа №2</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../practice/practice11.html">Нейронные сети, сравнение с классическими моделями</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../practice/practice12.html">Оптимизация нейронных сетей для распознавания цифр и изображений</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../practice/practice14.html">Кластеризация изображений и объектов: методы, применение и анализ качества</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../practice/practice15.html">Контрольная работа №3: Индивидуальные задания</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../practice/practice16.html">Применение моделей YOLO для детекции и сегментации изображений</a></li>
+</ul>
+
+<div class="relations">
+<h3>Related Topics</h3>
+<ul>
+  <li><a href="../index.html">Documentation overview</a><ul>
+      <li>Previous: <a href="clustering.html" title="предыдущая глава">Кластеризация</a></li>
+      <li>Next: <a href="../practice/project.html" title="следующая глава">Проект по машинному обучению</a></li>
+  </ul></li>
+</ul>
+</div>
+
+
+
+
+
+
+
+
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="footer">
+      &#169;2025, Vika.
+      
+      |
+      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 8.2.3</a>
+      &amp; <a href="https://alabaster.readthedocs.io">Alabaster 1.0.0</a>
+      
+      |
+      <a href="../_sources/topics/segmentation_detection.rst.txt"
+          rel="nofollow">Page source</a>
+    </div>
+
+    
+
+    
+  </body>
+</html>

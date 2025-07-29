@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+
+<html lang="ru" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Проект по машинному обучению &#8212; документация AI 1.0</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=5ecbeea2" />
+    <link rel="stylesheet" type="text/css" href="../_static/basic.css?v=b08954a9" />
+    <link rel="stylesheet" type="text/css" href="../_static/alabaster.css?v=27fed22d" />
+    <script src="../_static/documentation_options.js?v=9ca2116e"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/translations.js?v=cd1d70c9"></script>
+    <link rel="index" title="Алфавитный указатель" href="../genindex.html" />
+    <link rel="search" title="Поиск" href="../search.html" />
+    <link rel="next" title="Работа с аудиоданными" href="practice02.html" />
+    <link rel="prev" title="Многоклассовая классификация" href="../topics/multi-class_classification.html" />
+   
+  <link rel="stylesheet" href="../_static/custom.css" type="text/css" />
+  
+
+  
+  
+
+  </head><body>
+  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          
+
+          <div class="body" role="main">
+            
+  <section id="id1">
+<h1>Проект по машинному обучению<a class="headerlink" href="#id1" title="Ссылка на этот заголовок">¶</a></h1>
+<p><strong>Командный проект (2-3 человека):</strong></p>
+<p>В рамках курса каждая команда реализует проект, использующий методы глубинного обучения (deep learning) для решения прикладной задачи. Проект включает:</p>
+<ul class="simple">
+<li><p>Обучение как минимум двух различных нейросетевых моделей.</p></li>
+<li><p>Экспериментальное сравнение моделей по точности и вычислительной эффективности на выбранном наборе данных.</p></li>
+<li><p>Оформление исходного кода и документации (PDF-отчёт, презентация) на одном GitHub-репозитории.</p></li>
+<li><p>Ведение трекера состояния проекта (например, YouGile, Яндекс.Трекер и т.п.).</p></li>
+</ul>
+<section id="id2">
+<h2>Этапы работы над проектом<a class="headerlink" href="#id2" title="Ссылка на этот заголовок">¶</a></h2>
+<ol class="arabic simple">
+<li><p><strong>Выбор темы и стартовые задачи</strong></p>
+<ul class="simple">
+<li><p>До: <em>22.01 / 24.01</em></p></li>
+<li><p>Создание репозитория и трекера проекта.</p></li>
+<li><p>Заполнение вкладки «Проект» в таблице (см. слайд 3 первой лекции).</p></li>
+</ul>
+</li>
+<li><p><strong>Техническое задание</strong></p>
+<ul class="simple">
+<li><p>До: <em>29.01 / 31.01</em></p></li>
+<li><p>Подготовить презентацию для занятия (10 минут на доклад + 5 минут на обсуждение).</p></li>
+<li><p>Включить: постановку задачи, краткий обзор литературы, план работы.</p></li>
+</ul>
+</li>
+<li><p><strong>Промежуточная презентация</strong></p>
+<ul class="simple">
+<li><p>До: <em>12.02 / 14.02</em></p></li>
+<li><p>Презентация текущих результатов (10+5 минут).</p></li>
+<li><p>Демонстрация первых результатов, включая бейзлайн.</p></li>
+</ul>
+</li>
+<li><p><strong>Финальная защита проекта</strong></p>
+<ul class="simple">
+<li><p>До: <em>05.03 / 07.03</em></p></li>
+<li><p>Презентация итоговых результатов (15+5 минут).</p></li>
+<li><p>Обсуждение, выводы, сравнение моделей.</p></li>
+</ul>
+</li>
+</ol>
+<p><strong>Примечание:</strong> Промежуточные итоги обсуждаются на семинарских занятиях.</p>
+</section>
+<section id="id3">
+<h2>Примеры тем для проектов<a class="headerlink" href="#id3" title="Ссылка на этот заголовок">¶</a></h2>
+<ul class="simple">
+<li><p>Распознавание эмоций для call-центров</p></li>
+<li><p>Анализ комментариев в VK по определённым тэгам</p></li>
+<li><p>Сегментация опухоли по МРТ снимкам головного мозга</p></li>
+<li><p>Предсказание цен на квартиры по данным ЦИАН</p></li>
+<li><p>Система верификации диктора (по лицу или голосу)</p></li>
+<li><p>Предсказание болезней по текстовому описанию (см. <a class="reference external" href="https://github.com/sb-ai-lab/MedBench">MedBench</a>)</p></li>
+<li><p>Рекомендательная система для выбора ресторанов по фотоальбому (см. <a class="reference external" href="https://www.yelp.com/dataset">Yelp Dataset</a>)</p></li>
+<li><p>Виртуальный секретарь для бронирования услуг по телефону (speech-to-text)</p></li>
+<li><p>Анализ изображений/видео рекламных объявлений (см. <a class="reference external" href="https://people.cs.pitt.edu/~kovashka/ads/">Ads dataset</a>)</p></li>
+<li><p>Сервис отслеживания психоэмоционального состояния по видео («детектор лжи») и др.</p></li>
+</ul>
+<p><strong>Рекомендация:</strong></p>
+<p>При выборе темы учитывайте доступность данных и интерес команды к задаче. Для успешной работы важно не только реализовать модели, но и грамотно организовать процесс экспериментов и презентацию результатов.</p>
+</section>
+</section>
+
+
+          </div>
+          
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+<h1 class="logo"><a href="../index.html">AI</a></h1>
+
+
+
+
+
+
+
+
+
+<search id="searchbox" style="display: none" role="search">
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Search"/>
+      <input type="submit" value="Искать" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script><h3>Навигация</h3>
+<p class="caption" role="heading"><span class="caption-text">Конспекты лекций</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../topics/introduction_to_AI.html">Введение в искусственный интеллект</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../topics/speech_signal.html">Речевой сигнал. Основные характеристики</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../topics/linear_regression.html">Линейная регрессия</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../topics/multivariate_linear_regression.html">Многомерная линейная регрессия. Работа с признаками</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../topics/time_series_forecasting.html">Прогнозирование временных рядов</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../topics/binary_classification.html">Бинарная классификация</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../topics/multi-class_classification.html">Многоклассовая классификация</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Практические занятия</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Проект по машинному обучению</a></li>
+<li class="toctree-l1"><a class="reference internal" href="practice02.html">Работа с аудиоданными</a></li>
+<li class="toctree-l1"><a class="reference internal" href="practice03.html">Линейная регрессия, регуляризация, подбор параметров</a></li>
+<li class="toctree-l1"><a class="reference internal" href="practice04.html">Линейная регрессия и сравнение моделей</a></li>
+<li class="toctree-l1"><a class="reference internal" href="practice05.html">Визуализация, регрессия и прогнозирование временных рядов</a></li>
+<li class="toctree-l1"><a class="reference internal" href="practice06.html">Контрольная работа №1</a></li>
+<li class="toctree-l1"><a class="reference internal" href="practice07.html">Классификация, сравнение моделей и работа с речевыми данными</a></li>
+<li class="toctree-l1"><a class="reference internal" href="practice08.html">Классификация изображений с использованием нейронных сетей</a></li>
+<li class="toctree-l1"><a class="reference internal" href="practice09.html">Многоклассовая классификация и распознавание образов</a></li>
+<li class="toctree-l1"><a class="reference internal" href="practice10.html">Контрольная работа №2</a></li>
+<li class="toctree-l1"><a class="reference internal" href="practice11.html">Нейронные сети, сравнение с классическими моделями</a></li>
+<li class="toctree-l1"><a class="reference internal" href="practice12.html">Оптимизация нейронных сетей для распознавания цифр и изображений</a></li>
+<li class="toctree-l1"><a class="reference internal" href="practice14.html">Кластеризация изображений и объектов: методы, применение и анализ качества</a></li>
+<li class="toctree-l1"><a class="reference internal" href="practice15.html">Контрольная работа №3: Индивидуальные задания</a></li>
+<li class="toctree-l1"><a class="reference internal" href="practice16.html">Применение моделей YOLO для детекции и сегментации изображений</a></li>
+</ul>
+
+<div class="relations">
+<h3>Related Topics</h3>
+<ul>
+  <li><a href="../index.html">Documentation overview</a><ul>
+      <li>Previous: <a href="../topics/multi-class_classification.html" title="предыдущая глава">Многоклассовая классификация</a></li>
+      <li>Next: <a href="practice02.html" title="следующая глава">Работа с аудиоданными</a></li>
+  </ul></li>
+</ul>
+</div>
+
+
+
+
+
+
+
+
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="footer">
+      &#169;2025, Vika.
+      
+      |
+      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 8.2.3</a>
+      &amp; <a href="https://alabaster.readthedocs.io">Alabaster 1.0.0</a>
+      
+      |
+      <a href="../_sources/practice/project.rst.txt"
+          rel="nofollow">Page source</a>
+    </div>
+
+    
+
+    
+  </body>
+</html>

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+
+<html lang="ru" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Многомерная линейная регрессия. Работа с признаками &#8212; документация AI 1.0</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=5ecbeea2" />
+    <link rel="stylesheet" type="text/css" href="../_static/basic.css?v=b08954a9" />
+    <link rel="stylesheet" type="text/css" href="../_static/alabaster.css?v=27fed22d" />
+    <script src="../_static/documentation_options.js?v=9ca2116e"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/translations.js?v=cd1d70c9"></script>
+    <link rel="index" title="Алфавитный указатель" href="../genindex.html" />
+    <link rel="search" title="Поиск" href="../search.html" />
+    <link rel="next" title="Прогнозирование временных рядов" href="time_series_forecasting.html" />
+    <link rel="prev" title="Линейная регрессия" href="linear_regression.html" />
+   
+  <link rel="stylesheet" href="../_static/custom.css" type="text/css" />
+  
+
+  
+  
+
+  </head><body>
+  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          
+
+          <div class="body" role="main">
+            
+  <section id="id1">
+<h1>Многомерная линейная регрессия. Работа с признаками<a class="headerlink" href="#id1" title="Ссылка на этот заголовок">¶</a></h1>
+<section id="id2">
+<h2>Регрессия<a class="headerlink" href="#id2" title="Ссылка на этот заголовок">¶</a></h2>
+<p><strong>Постановка задачи:</strong> есть множество объектов с известными значениями признака Y. Найти значение признака Y для нового объекта.</p>
+<p>Примеры: предсказать выручку магазина, предсказать цену акций, предсказать стоимость квартиры и т.д.</p>
+</section>
+<section id="id3">
+<h2>Многомерная линейная регрессия<a class="headerlink" href="#id3" title="Ссылка на этот заголовок">¶</a></h2>
+<p><strong>Многомерная линейная регрессия</strong> — модель зависимости переменной h от нескольких других переменных x.</p>
+<p>Цель – подобрать параметры таким образом, чтобы функция потерь была минимальна:</p>
+</section>
+<section id="id4">
+<h2>Шкалирование данных<a class="headerlink" href="#id4" title="Ссылка на этот заголовок">¶</a></h2>
+<p><strong>Нормализация (normalization)</strong> и <strong>стандартизация (standardization)</strong> являются методами изменения диапазонов значений. Шкалирование приводит значения к одному диапазону, это полезно когда, разные признаки могут измеряться в разных диапазонах, или значения одного признака варьируются слишком сильно. Например, один признак имеет диапазон от 0 до 1, а второй — от 1 до 1000. Для задачи регрессии второй атрибут оказывал бы большое влияние на обучение. Нормализация и стандартизация отличаются своими подходами:</p>
+<p><strong>Нормализация</strong> подразумевает изменение диапазонов в данных без изменения формы распределения, а <strong>стандартизация</strong> изменяет форму распределения данных (приводится к нормальному распределению).</p>
+</section>
+<section id="one-hot-encoding">
+<h2>One hot encoding<a class="headerlink" href="#one-hot-encoding" title="Ссылка на этот заголовок">¶</a></h2>
+<p><strong>Категориальные данные</strong> относятся к переменным, которые состоят из значений меток, например, переменная «цвет» может иметь значения «красный», «синий» и «зелёный». Некоторые алгоритмы машинного обучения могут работать напрямую с категориальными данными в зависимости от реализации, например, с деревом решений, но для большинства требуется, чтобы любые входные или выходные переменные были числовыми или числовыми по значению. Это означает, что любые категориальные данные должны быть сопоставлены с целыми числами. С помощью алгоритма <strong>one hot encoding</strong> мы конвертируем каждое категориальное значение в новый категориальный столбец и присваиваем этим столбцам двоичное значение 1 или 0.</p>
+</section>
+<section id="id5">
+<h2>Работа с пропущенными значениями<a class="headerlink" href="#id5" title="Ссылка на этот заголовок">¶</a></h2>
+<p>Большинство моделей МО не могут обрабатывать пропущенные значения.</p>
+<p>Самым простым решением является <strong>удаление</strong> каждого наблюдения, содержащего одно или несколько пропущенных значений. Эта задача быстро и легко выполняется с помощью библиотек Numpy или pandas.</p>
+<p>Удаление является крайним средством, т.к. алгоритм теряет доступ к полезной информации, содержащейся в непропущенных значениях наблюдений.</p>
+</section>
+<section id="id6">
+<h2>Замена пропущенных значений<a class="headerlink" href="#id6" title="Ссылка на этот заголовок">¶</a></h2>
+<ol class="arabic simple">
+<li><p><strong>Заменить пропущенные значения средним/медианой.</strong> В данном случае необходимо вычислить среднее/медиану имеющихся значений для каждого столбца и вставить то, что получилось в пропущенные ячейки.</p></li>
+<li><p><strong>Замена самым часто встречающимся значением или константой.</strong></p></li>
+</ol>
+</section>
+</section>
+
+
+          </div>
+          
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+<h1 class="logo"><a href="../index.html">AI</a></h1>
+
+
+
+
+
+
+
+
+
+<search id="searchbox" style="display: none" role="search">
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Search"/>
+      <input type="submit" value="Искать" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script><h3>Навигация</h3>
+<p class="caption" role="heading"><span class="caption-text">Конспекты лекций</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="introduction_to_AI.html">Введение в искусственный интеллект</a></li>
+<li class="toctree-l1"><a class="reference internal" href="speech_signal.html">Речевой сигнал. Основные характеристики</a></li>
+<li class="toctree-l1"><a class="reference internal" href="linear_regression.html">Линейная регрессия</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Многомерная линейная регрессия. Работа с признаками</a></li>
+<li class="toctree-l1"><a class="reference internal" href="time_series_forecasting.html">Прогнозирование временных рядов</a></li>
+<li class="toctree-l1"><a class="reference internal" href="binary_classification.html">Бинарная классификация</a></li>
+<li class="toctree-l1"><a class="reference internal" href="multi-class_classification.html">Многоклассовая классификация</a></li>
+</ul>
+
+<div class="relations">
+<h3>Related Topics</h3>
+<ul>
+  <li><a href="../index.html">Documentation overview</a><ul>
+      <li>Previous: <a href="linear_regression.html" title="предыдущая глава">Линейная регрессия</a></li>
+      <li>Next: <a href="time_series_forecasting.html" title="следующая глава">Прогнозирование временных рядов</a></li>
+  </ul></li>
+</ul>
+</div>
+
+
+
+
+
+
+
+
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="footer">
+      &#169;2025, Vika.
+      
+      |
+      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 8.2.3</a>
+      &amp; <a href="https://alabaster.readthedocs.io">Alabaster 1.0.0</a>
+      
+      |
+      <a href="../_sources/topics/multivariate_linear_regression.rst.txt"
+          rel="nofollow">Page source</a>
+    </div>
+
+    
+
+    
+  </body>
+</html>
