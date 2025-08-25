@@ -1,0 +1,16 @@
+# Sphinx build directory
+build/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Editors
+.vscode/
+.idea/
+*.swp
+
+# System files
+.DS_Store
+Thumbs.db
