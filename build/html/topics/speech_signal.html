@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+
+<html lang="ru" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Речевой сигнал. Основные характеристики &#8212; документация AI 1.0</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=5ecbeea2" />
+    <link rel="stylesheet" type="text/css" href="../_static/basic.css?v=b08954a9" />
+    <link rel="stylesheet" type="text/css" href="../_static/alabaster.css?v=27fed22d" />
+    <script src="../_static/documentation_options.js?v=9ca2116e"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/translations.js?v=cd1d70c9"></script>
+    <link rel="index" title="Алфавитный указатель" href="../genindex.html" />
+    <link rel="search" title="Поиск" href="../search.html" />
+    <link rel="next" title="Линейная регрессия" href="linear_regression.html" />
+    <link rel="prev" title="Введение в искусственный интеллект" href="introduction_to_AI.html" />
+   
+  <link rel="stylesheet" href="../_static/custom.css" type="text/css" />
+  
+
+  
+  
+
+  </head><body>
+  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          
+
+          <div class="body" role="main">
+            
+  <section id="id1">
+<h1>Речевой сигнал. Основные характеристики<a class="headerlink" href="#id1" title="Ссылка на этот заголовок">¶</a></h1>
+<section id="id2">
+<h2>Речевой сигнал<a class="headerlink" href="#id2" title="Ссылка на этот заголовок">¶</a></h2>
+<p>Один из способов представления речи - представление ее в виде сигнала, т.е. акустического колебания.</p>
+<p><strong>Задачи, связанные с обработкой речевых сигналов:</strong></p>
+<ul class="simple">
+<li><p>Синтез речи. Эмоциональный синтез речи</p></li>
+<li><p>Верификация и идентификация диктора (установление подлинности или идентификация говорящего)</p></li>
+<li><p>Распознавание речи</p></li>
+<li><p>Распознавание эмоций</p></li>
+<li><p>Выделение полезного речевого сигнала</p></li>
+</ul>
+</section>
+<section id="id3">
+<h2>Синтез речи<a class="headerlink" href="#id3" title="Ссылка на этот заголовок">¶</a></h2>
+<p><strong>Синтез речи</strong> — формирование речевого сигнала по печатному тексту. Синтезом речи прежде всего называется всё, что связано с искусственным производством человеческой речи.</p>
+<p><strong>Применение:</strong></p>
+<ul class="simple">
+<li><p>Навигатор</p></li>
+<li><p>Аудиогид</p></li>
+<li><p>В информационно-справочных системах, для помощи слепым</p></li>
+<li><p>Озвучивание</p></li>
+</ul>
+</section>
+<section id="id4">
+<h2>Верификация и идентификация диктора<a class="headerlink" href="#id4" title="Ссылка на этот заголовок">¶</a></h2>
+<p><strong>Верификация</strong> - процесс установления принадлежности неизвестного речевого образца и речевого эталона одному и тому же голосу. Иными словами: «Произнесены ли образец и эталон одним и тем же человеком»?</p>
+<p><strong>Идентификация</strong> - процесс установления кому из ограниченной группы лиц принадлежит голос. Иными словами: «На чей эталон из группы голосов дикторов наиболее похож исследуемый образец»?</p>
+<p><strong>Применение:</strong></p>
+<ul class="simple">
+<li><p>Системы безопасности</p></li>
+<li><p>Умный дом</p></li>
+</ul>
+</section>
+<section id="id5">
+<h2>Распознавание речи<a class="headerlink" href="#id5" title="Ссылка на этот заголовок">¶</a></h2>
+<p><strong>Система распознавания речи</strong> — это технология, с помощью которой речь человека возможно трансформировать в текст.</p>
+<p><strong>Применение:</strong></p>
+<ul class="simple">
+<li><p>Голосовые помощники</p></li>
+<li><p>Голосовой поиск</p></li>
+</ul>
+</section>
+<section id="id6">
+<h2>Распознавание эмоций<a class="headerlink" href="#id6" title="Ссылка на этот заголовок">¶</a></h2>
+<p>Распознавание базовых эмоций (спокойствие (calm), радость (happy), грусть (sad), гнев (angry), страх (fearful), удивления(surprise) и отвращения (disgust)) по голосу.</p>
+<p><strong>Применение:</strong></p>
+<ul class="simple">
+<li><p>Определение эмоционального выгорания (в речи преобладают негативные эмоции, например, эмоции Angry и Disgast)</p></li>
+<li><p>Определение депрессии (в речи преобладают негативные эмоции, например, эмоция Sad)</p></li>
+<li><p>Определение болезней по речевому сигналу (COVID-19, Альцгеймера)</p></li>
+</ul>
+</section>
+<section id="id7">
+<h2>Выделение полезного речевого сигнала<a class="headerlink" href="#id7" title="Ссылка на этот заголовок">¶</a></h2>
+<p><strong>VAD (Voice Activity Detection)</strong> — обнаружение голосовой активности во входном акустическом сигнале для отделения активной речи от фонового шума или тишины.</p>
+<p><strong>Применение:</strong></p>
+<ul class="simple">
+<li><p>телекоммуникационные системы (сжатие речевого сигнала, за счет кодирования пауз)</p></li>
+</ul>
+</section>
+<section id="id8">
+<h2>Речевой сигнал. Частота дискретизации<a class="headerlink" href="#id8" title="Ссылка на этот заголовок">¶</a></h2>
+<p>Частотный диапазон речи находится в пределах 70-7000 Гц.</p>
+<p>Цифровая система звукозаписи требует представления аналогового речевого сигнала в цифровом виде. В результате аналого-цифрового преобразования (АЦП) непрерывный сигнал переводится в ряд дискретных отсчетов sk каждый из которых представляет собой целое число, характеризующее аналоговый сигнал в этой точке с определенной точностью. Точность представления зависит от ширины диапазона получаемых чисел, а следовательно от разрядности АЦП. Процесс разбиения сигнала на отсчеты носит название дискретизации. Число отсчетов в секунду называется <strong>частотой дискретизации (sample rate)</strong>.</p>
+<p><strong>Некоторые из используемых частот дискретизации звука:</strong></p>
+<ul class="simple">
+<li><p>8 000 Гц — телефон, достаточно для речи</p></li>
+<li><p>11 025 Гц — четверть Audio CD, достаточно для передачи речи</p></li>
+<li><p>22 050 Гц — половина Audio CD, достаточно для передачи качества радио</p></li>
+<li><p>44 100 Гц — используется в Audio CD</p></li>
+<li><p>48 000 Гц — DVD, DAT</p></li>
+</ul>
+</section>
+<section id="id9">
+<h2>Спектр речевого сигнала<a class="headerlink" href="#id9" title="Ссылка на этот заголовок">¶</a></h2>
+<p>При распознавании речевых сигналов, как правило, оперируют не с исходным речевым сигналом, а с его параметрами.</p>
+<p><strong>Спектр сигнала</strong> - это его отображение, характеризующее интенсивность и распределение частотных составляющих сигнала.</p>
+</section>
+<section id="id10">
+<h2>Основные характеристики речевых сигналов<a class="headerlink" href="#id10" title="Ссылка на этот заголовок">¶</a></h2>
+<p><strong>Частотные характеристики речи:</strong></p>
+<ul class="simple">
+<li><p>частота основного тона (Гц) – частота первой гармоники спектра</p></li>
+<li><p>период основного тона (мс)</p></li>
+<li><p>нижняя частота спектра (Гц)</p></li>
+<li><p>верхняя частота спектра (Гц)</p></li>
+<li><p>частотный диапазон (Гц)</p></li>
+<li><p>частота максимального уровня спектральной плотности (Гц)</p></li>
+</ul>
+<p><strong>Энергетические характеристики речи:</strong></p>
+<ul class="simple">
+<li><p>нижний уровень громкости речи (дБ)</p></li>
+<li><p>верхний уровень громкости речи (дБ)</p></li>
+<li><p>динамический диапазон (дБ)</p></li>
+<li><p>амплитуда основного тона (дБ)</p></li>
+</ul>
+<p><strong>Временные характеристики речи:</strong></p>
+<ul class="simple">
+<li><p>длительность звука речи (мс)</p></li>
+<li><p>длительность пауз речи между словами (мс)</p></li>
+<li><p>длительность пауз речи между фразами (мс)</p></li>
+<li><p>скорость звуков речи (звуков/с)</p></li>
+<li><p>темп речи (слов/мин)</p></li>
+</ul>
+</section>
+<section id="librosa">
+<h2>Библиотека Librosa<a class="headerlink" href="#librosa" title="Ссылка на этот заголовок">¶</a></h2>
+<p><strong>Librosa</strong> — это полезная библиотека Python для анализа музыки и аудио, которая помогает разработчикам программного обеспечения создавать приложения для работы с форматами аудио и музыкальных файлов с использованием Python.</p>
+<p>!pip install librosa</p>
+</section>
+<section id="features">
+<h2>Признаки речевых сигналов (features)<a class="headerlink" href="#features" title="Ссылка на этот заголовок">¶</a></h2>
+<p>Признаки речевых сигналов являются важным аспектом распознавания эмоций. Тщательно продуманный набор признаков, который успешно характеризует каждую эмоцию, увеличивает точность и скорость распознавания. Для систем SER (Speech Emotion Recognition) используются различные признаки; не существует общепринятого набора для точной классификации. Исследования носят экспериментальный характер.</p>
+<p><strong>Категории признаков:</strong></p>
+<ul class="simple">
+<li><p>Просодические признаки</p></li>
+<li><p>Спектральные признаки</p></li>
+<li><p>Признаки качества голоса</p></li>
+<li><p>Признаки, основанные на Teager Energy Operator (TEO)</p></li>
+</ul>
+<p>Просодические и спектральные характеристики чаще используются в системах SER. TEO-признаки специально разработаны для распознавания стресса и гнева. На практике они обычно комбинируются для получения лучших результатов.</p>
+</section>
+<section id="id11">
+<h2>Просодические признаки<a class="headerlink" href="#id11" title="Ссылка на этот заголовок">¶</a></h2>
+<p><strong>Просодические признаки</strong> – это те, которые могут быть восприняты человеком, такие как интонация и ритм. Типичным примером является повышение интонации в предложении, которое подразумевается как вопрос: «Ты придешь сегодня вечером?», где в данном случае интонация повышается на слове «сегодня вечером», намекая на то, что это вопрос. Было обнаружено, что просодические особенности передают наиболее отличительные свойства эмоционального содержания для распознавания речевых эмоций. Наиболее широко используемые просодические характеристики основаны на основной частоте, энергии и продолжительности. Основная частота, F0, создается вибрациями в голосовых связках. Это дает ритмические и тональные характеристики речи.</p>
+</section>
+<section id="id12">
+<h2>Спектральные признаки<a class="headerlink" href="#id12" title="Ссылка на этот заголовок">¶</a></h2>
+<p>Когда звук издается человеком, он фильтруется формой голосового тракта. Звук, который издается, определяется этой формой. Точно смоделированная форма может привести к точному представлению голосового тракта и производимого звука. Характеристики голосового тракта хорошо представлены в частотной области. Спектральные характеристики получаются путем преобразования сигнала во временной области в сигнал в частотной области с использованием преобразования Фурье. Они извлекаются из речевых сегментов длиной от 20 до 30 миллисекунд, которые разделяются оконным методом.</p>
+<p><strong>Спектральные признаки:</strong></p>
+<ul class="simple">
+<li><p>Mel Frequency Cepstral Coefficients (MFCC)</p></li>
+<li><p>Linear Prediction Cepstral Coefficients (LPCC)</p></li>
+<li><p>Log-Frequency Power Coefficients (LFPC)</p></li>
+<li><p>Gammatone Frequency Cepstral Coefficients (GFCC)</p></li>
+<li><p>Форманты</p></li>
+</ul>
+</section>
+<section id="id13">
+<h2>Признаки качества голоса<a class="headerlink" href="#id13" title="Ссылка на этот заголовок">¶</a></h2>
+<p>Качество голоса определяется физическими свойствами голосового тракта. Непроизвольные изменения могут создавать речевой сигнал, который может различать эмоции, используя такие свойства, как дрожание, мерцание и harmonics to noise ratio – отношение сигнал/шум (HNR). Существует сильная корреляция между качеством голоса и эмоциональным содержанием речи.</p>
+</section>
+<section id="id14">
+<h2>ТЕО признаки<a class="headerlink" href="#id14" title="Ссылка на этот заголовок">¶</a></h2>
+<p><strong>ТЕО признаки</strong> используются для определения стресса в речи и были представлены Тигером и Кайзером. По словам Тигера, речь формируется в результате нелинейного взаимодействия воронки и воздушного потока в голосовой системе человека. Стрессовая ситуация влияет на мышечное напряжение спикера, что приводит к изменению потока воздуха во время воспроизведения звука. Результаты использования признаков ТЕО были показаны исследователями в работах, посвященных выявлению клинической депрессии у подростков. Они использовали просодические, спектральные, голосовые качества, а также функции, основанные на ТЕО. Функции на основе TEO, в частности TEO-CB-Auto-Env, превзошли все другие, включая их комбинацию.</p>
+</section>
+<section id="id15">
+<h2>Признаки речевых сигналов<a class="headerlink" href="#id15" title="Ссылка на этот заголовок">¶</a></h2>
+<ol class="arabic simple">
+<li><p>MFCC коэффициенты</p></li>
+<li><p>Признаки, полученные с помощью библиотеки OpenSmile</p></li>
+<li><p>Речевые эмбеддинги Openl3</p></li>
+</ol>
+</section>
+<section id="mfcc">
+<h2>Мел-кепстральные коэффициенты (MFCC)<a class="headerlink" href="#mfcc" title="Ссылка на этот заголовок">¶</a></h2>
+<p>Первый шаг в анализе речевых данных – это выделение основных признаков для идентификации лингвистического содержания.</p>
+<p>Звуки, воспроизводимые человеком, определяются формой голосового тракта, включая язык, зубы и т. д. Если мы сможем точно определить форму голосового тракта, то мы будем иметь точное представление о производимой фонеме. Форма голосового тракта описывается огибающей спектра, и задача MFCC состоит в том, чтобы точно представить эту огибающую.</p>
+<p>Шкала Мел соотносит воспринимаемую частоту или высоту чистого тона (мел) с фактической измеренной частотой (Гц). Люди гораздо лучше различают небольшие изменения высоты звука на низких частотах, чем на высоких. Эта зависимость не совсем линейная и описывается соответствующей формулой.</p>
+</section>
+<section id="opensmile">
+<h2>Библиотека openSMILE<a class="headerlink" href="#opensmile" title="Ссылка на этот заголовок">¶</a></h2>
+<p>Речевому сигналу ставится в соответствие набор признаков (спектральные, временные характеристики). <strong>openSMILE</strong> - это набор инструментов с открытым исходным кодом для извлечения аудиофич и классификации речевых сигналов. openSMILE широко применяется в автоматическом распознавании эмоций.</p>
+<p><strong>Установка:</strong> !pip install opensmile</p>
+</section>
+<section id="openl3">
+<h2>Библиотека Openl3<a class="headerlink" href="#openl3" title="Ссылка на этот заголовок">¶</a></h2>
+<p>Модель из библиотеки Openl3 обучалась на датасете AudioSet, содержащем в основном музыкальные выступления.</p>
+<p>Openl3 использует частотно-временное представление мел-спектрограммы со 128 полосами.</p>
+<p><strong>Установка</strong>: !pip install openl3</p>
+</section>
+<section id="speakernet">
+<h2>Модель Speakernet<a class="headerlink" href="#speakernet" title="Ссылка на этот заголовок">¶</a></h2>
+<p>Модель <strong>Speakernet</strong> состоит из одномерных сверточных слоев.</p>
+<p>Эта модель была обучена на сложном наборе данных, состоящем из нескольких тысяч часов речи, собранном из различных общедоступных источников.</p>
+</section>
+</section>
+
+
+          </div>
+          
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+<h1 class="logo"><a href="../index.html">AI</a></h1>
+
+
+
+
+
+
+
+
+
+<search id="searchbox" style="display: none" role="search">
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Search"/>
+      <input type="submit" value="Искать" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script><h3>Навигация</h3>
+<p class="caption" role="heading"><span class="caption-text">Примеры экзаменационных задач</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="exam.html">Примеры экзаменационных задач</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Конспекты лекций</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="introduction_to_AI.html">Введение в искусственный интеллект</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Речевой сигнал. Основные характеристики</a></li>
+<li class="toctree-l1"><a class="reference internal" href="linear_regression.html">Линейная регрессия</a></li>
+<li class="toctree-l1"><a class="reference internal" href="multivariate_linear_regression.html">Многомерная линейная регрессия. Работа с признаками</a></li>
+<li class="toctree-l1"><a class="reference internal" href="time_series_forecasting.html">Прогнозирование временных рядов</a></li>
+<li class="toctree-l1"><a class="reference internal" href="binary_classification.html">Бинарная классификация</a></li>
+<li class="toctree-l1"><a class="reference internal" href="multi-class_classification.html">Многоклассовая классификация</a></li>
+<li class="toctree-l1"><a class="reference internal" href="neural_networks.html">Нейронные сети</a></li>
+<li class="toctree-l1"><a class="reference internal" href="convolutional_neural_networks.html">Сверточные нейронные сети</a></li>
+<li class="toctree-l1"><a class="reference internal" href="clustering.html">Кластеризация</a></li>
+<li class="toctree-l1"><a class="reference internal" href="segmentation_detection.html">Сегментация, детекция</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Практические занятия</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../practice/project.html">Проект по машинному обучению</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../practice/practice02.html">Работа с аудиоданными</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../practice/practice03.html">Линейная регрессия, регуляризация, подбор параметров</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../practice/practice04.html">Линейная регрессия и сравнение моделей</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../practice/practice05.html">Визуализация, регрессия и прогнозирование временных рядов</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../practice/practice06.html">Контрольная работа №1</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../practice/practice07.html">Классификация, сравнение моделей и работа с речевыми данными</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../practice/practice08.html">Классификация изображений с использованием нейронных сетей</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../practice/practice09.html">Многоклассовая классификация и распознавание образов</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../practice/practice10.html">Контрольная работа №2</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../practice/practice11.html">Нейронные сети, сравнение с классическими моделями</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../practice/practice12.html">Оптимизация нейронных сетей для распознавания цифр и изображений</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../practice/practice14.html">Кластеризация изображений и объектов: методы, применение и анализ качества</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../practice/practice15.html">Контрольная работа №3: Индивидуальные задания</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../practice/practice16.html">Применение моделей YOLO для детекции и сегментации изображений</a></li>
+</ul>
+
+<div class="relations">
+<h3>Related Topics</h3>
+<ul>
+  <li><a href="../index.html">Documentation overview</a><ul>
+      <li>Previous: <a href="introduction_to_AI.html" title="предыдущая глава">Введение в искусственный интеллект</a></li>
+      <li>Next: <a href="linear_regression.html" title="следующая глава">Линейная регрессия</a></li>
+  </ul></li>
+</ul>
+</div>
+
+
+
+
+
+
+
+
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="footer">
+      &#169;2025, Vika.
+      
+      |
+      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 8.2.3</a>
+      &amp; <a href="https://alabaster.readthedocs.io">Alabaster 1.0.0</a>
+      
+      |
+      <a href="../_sources/topics/speech_signal.rst.txt"
+          rel="nofollow">Page source</a>
+    </div>
+
+    
+
+    
+  </body>
+</html>

@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+
+<html lang="ru" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Многоклассовая классификация и распознавание образов &#8212; документация AI 1.0</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=5ecbeea2" />
+    <link rel="stylesheet" type="text/css" href="../_static/basic.css?v=b08954a9" />
+    <link rel="stylesheet" type="text/css" href="../_static/alabaster.css?v=27fed22d" />
+    <script src="../_static/documentation_options.js?v=9ca2116e"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/translations.js?v=cd1d70c9"></script>
+    <link rel="index" title="Алфавитный указатель" href="../genindex.html" />
+    <link rel="search" title="Поиск" href="../search.html" />
+    <link rel="next" title="Контрольная работа №2" href="practice10.html" />
+    <link rel="prev" title="Классификация изображений с использованием нейронных сетей" href="practice08.html" />
+   
+  <link rel="stylesheet" href="../_static/custom.css" type="text/css" />
+  
+
+  
+  
+
+  </head><body>
+  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          
+
+          <div class="body" role="main">
+            
+  <section id="id1">
+<h1>Многоклассовая классификация и распознавание образов<a class="headerlink" href="#id1" title="Ссылка на этот заголовок">¶</a></h1>
+<section id="mnist-sklearn-lama">
+<h2>Задание 1. Распознавание рукописных цифр (MNIST, sklearn + LAMA)<a class="headerlink" href="#mnist-sklearn-lama" title="Ссылка на этот заголовок">¶</a></h2>
+<p><strong>Цель:</strong></p>
+<p>Построить и сравнить различные модели для задачи многоклассовой классификации цифр.</p>
+<p><strong>Данные:</strong></p>
+<p>Используйте стандартный датасет рукописных цифр (например, MNIST из sklearn.datasets).</p>
+<p><strong>Требования:</strong></p>
+<ul class="simple">
+<li><p>Построить классификаторы с помощью sklearn (например, LogisticRegression, RandomForest, SVC, SGDClassifier) и LAMA (LightAutoML).</p></li>
+<li><p>Оценить показатели качества:</p>
+<ul>
+<li><p>accuracy_score()</p></li>
+<li><p>f1_score() (micro, macro)</p></li>
+</ul>
+</li>
+<li><p>Для повышения эффективности классификации применить понижение размерности методом PCA.</p></li>
+<li><p><a class="reference external" href="https://colab.research.google.com/drive/12P7ZrLzqpOWzTt7R5L9KJVRlkZN251hn?usp=sharing">Пример извлечения фич и работы с MNIST</a></p></li>
+</ul>
+</section>
+<section id="sign-language-digits">
+<h2>Задание 2. Распознавание жестовых цифр (Sign Language Digits)<a class="headerlink" href="#sign-language-digits" title="Ссылка на этот заголовок">¶</a></h2>
+<p><strong>Цель:</strong></p>
+<p>Построить модель, распознающую цифры по изображениям жестового языка.</p>
+<p><strong>Данные:</strong></p>
+<p><a class="reference external" href="https://drive.google.com/drive/folders/1ENhsQZdq2njlwml5Lpsi8qKycFSVuu9h?usp=sharing">Датасет жестовых цифр (Sign Language Digits)</a></p>
+<p><strong>Требования:</strong></p>
+<ul class="simple">
+<li><p>Извлекать признаки с помощью нейронной сети MobileNet (предобученная модель, без верхних слоев, извлекать эмбеддинги).</p></li>
+<li><p>Построить классификатор для задачи многоклассовой классификации.</p></li>
+<li><p>Оценить качество классификации (accuracy не менее 90%, f1_score желательно также привести).</p></li>
+<li><p>Сравнить разные подходы и сделать выводы.</p></li>
+</ul>
+<p><strong>Пример подхода:</strong></p>
+<ol class="arabic simple">
+<li><p>Привести изображения к формату, совместимому с MobileNet (размер, нормализация).</p></li>
+<li><p>Извлечь фичи (эмбеддинги) для каждого изображения.</p></li>
+<li><p>Обучить классификатор на этих признаках (LogisticRegression, SVC, RandomForest и др.).</p></li>
+<li><p>Оценить качество на тестовой выборке.</p></li>
+</ol>
+</section>
+</section>
+
+
+          </div>
+          
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+<h1 class="logo"><a href="../index.html">AI</a></h1>
+
+
+
+
+
+
+
+
+
+<search id="searchbox" style="display: none" role="search">
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Search"/>
+      <input type="submit" value="Искать" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script><h3>Навигация</h3>
+<p class="caption" role="heading"><span class="caption-text">Примеры экзаменационных задач</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../topics/exam.html">Примеры экзаменационных задач</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Конспекты лекций</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../topics/introduction_to_AI.html">Введение в искусственный интеллект</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../topics/speech_signal.html">Речевой сигнал. Основные характеристики</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../topics/linear_regression.html">Линейная регрессия</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../topics/multivariate_linear_regression.html">Многомерная линейная регрессия. Работа с признаками</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../topics/time_series_forecasting.html">Прогнозирование временных рядов</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../topics/binary_classification.html">Бинарная классификация</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../topics/multi-class_classification.html">Многоклассовая классификация</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../topics/neural_networks.html">Нейронные сети</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../topics/convolutional_neural_networks.html">Сверточные нейронные сети</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../topics/clustering.html">Кластеризация</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../topics/segmentation_detection.html">Сегментация, детекция</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Практические занятия</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="project.html">Проект по машинному обучению</a></li>
+<li class="toctree-l1"><a class="reference internal" href="practice02.html">Работа с аудиоданными</a></li>
+<li class="toctree-l1"><a class="reference internal" href="practice03.html">Линейная регрессия, регуляризация, подбор параметров</a></li>
+<li class="toctree-l1"><a class="reference internal" href="practice04.html">Линейная регрессия и сравнение моделей</a></li>
+<li class="toctree-l1"><a class="reference internal" href="practice05.html">Визуализация, регрессия и прогнозирование временных рядов</a></li>
+<li class="toctree-l1"><a class="reference internal" href="practice06.html">Контрольная работа №1</a></li>
+<li class="toctree-l1"><a class="reference internal" href="practice07.html">Классификация, сравнение моделей и работа с речевыми данными</a></li>
+<li class="toctree-l1"><a class="reference internal" href="practice08.html">Классификация изображений с использованием нейронных сетей</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Многоклассовая классификация и распознавание образов</a></li>
+<li class="toctree-l1"><a class="reference internal" href="practice10.html">Контрольная работа №2</a></li>
+<li class="toctree-l1"><a class="reference internal" href="practice11.html">Нейронные сети, сравнение с классическими моделями</a></li>
+<li class="toctree-l1"><a class="reference internal" href="practice12.html">Оптимизация нейронных сетей для распознавания цифр и изображений</a></li>
+<li class="toctree-l1"><a class="reference internal" href="practice14.html">Кластеризация изображений и объектов: методы, применение и анализ качества</a></li>
+<li class="toctree-l1"><a class="reference internal" href="practice15.html">Контрольная работа №3: Индивидуальные задания</a></li>
+<li class="toctree-l1"><a class="reference internal" href="practice16.html">Применение моделей YOLO для детекции и сегментации изображений</a></li>
+</ul>
+
+<div class="relations">
+<h3>Related Topics</h3>
+<ul>
+  <li><a href="../index.html">Documentation overview</a><ul>
+      <li>Previous: <a href="practice08.html" title="предыдущая глава">Классификация изображений с использованием нейронных сетей</a></li>
+      <li>Next: <a href="practice10.html" title="следующая глава">Контрольная работа №2</a></li>
+  </ul></li>
+</ul>
+</div>
+
+
+
+
+
+
+
+
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="footer">
+      &#169;2025, Vika.
+      
+      |
+      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 8.2.3</a>
+      &amp; <a href="https://alabaster.readthedocs.io">Alabaster 1.0.0</a>
+      
+      |
+      <a href="../_sources/practice/practice09.rst.txt"
+          rel="nofollow">Page source</a>
+    </div>
+
+    
+
+    
+  </body>
+</html>

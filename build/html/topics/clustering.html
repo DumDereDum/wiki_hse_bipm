@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+
+<html lang="ru" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Кластеризация &#8212; документация AI 1.0</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=5ecbeea2" />
+    <link rel="stylesheet" type="text/css" href="../_static/basic.css?v=b08954a9" />
+    <link rel="stylesheet" type="text/css" href="../_static/alabaster.css?v=27fed22d" />
+    <script src="../_static/documentation_options.js?v=9ca2116e"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/translations.js?v=cd1d70c9"></script>
+    <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <link rel="index" title="Алфавитный указатель" href="../genindex.html" />
+    <link rel="search" title="Поиск" href="../search.html" />
+    <link rel="next" title="Сегментация, детекция" href="segmentation_detection.html" />
+    <link rel="prev" title="Сверточные нейронные сети" href="convolutional_neural_networks.html" />
+   
+  <link rel="stylesheet" href="../_static/custom.css" type="text/css" />
+  
+
+  
+  
+
+  </head><body>
+  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          
+
+          <div class="body" role="main">
+            
+  <section id="id1">
+<h1>Кластеризация<a class="headerlink" href="#id1" title="Ссылка на этот заголовок">¶</a></h1>
+<p>Основное отличие методов <strong>обучения без учителя</strong> в том, что <strong>разметки для данных нет</strong>. Есть только <strong>признаковое описание объектов</strong>.</p>
+<p><strong>Кластеризация</strong> — это метод <strong>группировки данных</strong>.
+Теоретически, данные, находящиеся в одной группе, обладают <strong>схожими характеристиками</strong> или свойствами.
+Данные, входящие в <strong>разные группы (кластеры)</strong>, обладают <strong>уникальными характеристиками</strong>.</p>
+<section id="id2">
+<h2>Постановка задачи<a class="headerlink" href="#id2" title="Ссылка на этот заголовок">¶</a></h2>
+<p>Пусть <strong>X</strong> — множество объектов, <strong>Y</strong> — множество идентификаторов (меток) кластеров.
+На множестве <strong>X</strong> задана функция расстояния между объектами: <strong>ρ(x, x′)</strong>.
+Дана выборка объектов:
+<strong>Xm = {x1,…, xm} ⊂ X</strong>.</p>
+<p>Необходимо разбить выборку на <strong>подмножества (кластеры)</strong>, то есть каждому объекту <strong>xi ∈ Xm</strong> сопоставить метку <strong>yi ∈ Y</strong>,
+таким образом, чтобы объекты внутри каждого кластера были <strong>близки</strong> относительно метрики ρ,
+а объекты из разных кластеров <strong>значительно различались</strong>.</p>
+</section>
+<section id="k">
+<h2>Методы кластеризации. Метод k-средних.<a class="headerlink" href="#k" title="Ссылка на этот заголовок">¶</a></h2>
+<p>Это метод кластерного анализа, цель которого — <strong>разделить m наблюдений на k кластеров</strong>.
+Каждое наблюдение относится к тому кластеру, <strong>к центру (центроиду) которого оно ближе всего</strong>.</p>
+<p><strong>Алгоритм k-средних:</strong></p>
+<ol class="arabic simple">
+<li><p>Выбрать количество кластеров <strong>k</strong>, которое кажется оптимальным.</p></li>
+<li><p>Выбрать случайным образом <strong>k точек (центроидов)</strong> из данных.</p></li>
+<li><p>Для каждой точки посчитать, к какому центроиду она ближе (по <strong>расстоянию Евклида</strong>). Сформировать кластеры.</p></li>
+<li><p>Пересчитать центр каждого кластера как <strong>среднее значение</strong> всех точек в кластере.</p></li>
+<li><p>Повторять шаги 3–4, пока центроиды не <strong>сойдутся</strong> (смещение меньше заданного значения) или по достижении максимального числа итераций.</p></li>
+</ol>
+</section>
+<section id="id3">
+<h2>Метод локтя<a class="headerlink" href="#id3" title="Ссылка на этот заголовок">¶</a></h2>
+<p>Как найти <strong>наилучшее значение k</strong>?
+Для этого строим график зависимости <strong>WCSS</strong> (<em>within-cluster sum of squares</em>) от <strong>количества кластеров (k)</strong>.</p>
+<p>Метод называется <strong>«метод локтя»</strong>, потому что <strong>оптимальное k</strong> соответствует излому на графике — «согнутому локтю» (например, k = 3).
+В этой точке <strong>дальнейшее увеличение числа кластеров не приводит к значительному снижению внутриклассовой дисперсии</strong>.</p>
+</section>
+<section id="id4">
+<h2>Дендрограмма<a class="headerlink" href="#id4" title="Ссылка на этот заголовок">¶</a></h2>
+<p><strong>Дендрограмма</strong> используется для визуального представления результатов <strong>иерархической кластеризации</strong>.</p>
+<p>Она показывает:</p>
+<ul class="simple">
+<li><p>степень близости отдельных объектов и кластеров</p></li>
+<li><p>последовательность их <strong>объединения или разделения</strong></p></li>
+<li><p><strong>число уровней</strong> дендрограммы соответствует числу шагов объединения/разделения</p></li>
+</ul>
+</section>
+<section id="dbscan">
+<h2>Другие алгоритмы кластеризации. DBSCAN<a class="headerlink" href="#dbscan" title="Ссылка на этот заголовок">¶</a></h2>
+<p><strong>DBSCAN</strong> (<em>Density-Based Spatial Clustering of Applications with Noise</em>) —
+<strong>плотностной алгоритм кластеризации</strong>, устойчивый к шуму.</p>
+<p>Принимает:</p>
+<ul class="simple">
+<li><p><strong>матрицу близости</strong></p></li>
+<li><p><strong>радиус окрестности</strong></p></li>
+<li><p><strong>количество соседей</strong></p></li>
+</ul>
+</section>
+<section id="id5">
+<h2>Метрики качества кластеризации. Силуэт.<a class="headerlink" href="#id5" title="Ссылка на этот заголовок">¶</a></h2>
+<p><strong>Метрика силуэт</strong> — оценивает качество кластеризации <strong>без разметки</strong>.</p>
+<p>Для каждого объекта:</p>
+<ul class="simple">
+<li><p><strong>a</strong> — среднее расстояние до объектов своего кластера</p></li>
+<li><p><strong>b</strong> — среднее расстояние до объектов <strong>ближайшего</strong> другого кластера</p></li>
+</ul>
+<p><strong>Силуэт объекта:</strong></p>
+<div class="math notranslate nohighlight">
+\[s = (b - a) / max(a, b)\]</div>
+<p>s ∈ [-1, 1]</p>
+<ul class="simple">
+<li><p>ближе к -1: <strong>плохая кластеризация</strong></p></li>
+<li><p>около 0: <strong>перекрытие кластеров</strong></p></li>
+<li><p>ближе к 1: <strong>четко выделенные кластеры</strong></p></li>
+</ul>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.metrics.cluster</span><span class="w"> </span><span class="kn">import</span> <span class="n">silhouette_score</span>
+</pre></div>
+</div>
+</section>
+<section id="id6">
+<h2>Метрики качества кластеризации. Гомогенность. Полнота.<a class="headerlink" href="#id6" title="Ссылка на этот заголовок">¶</a></h2>
+<p>Меры, основанные на <strong>энтропии</strong> и <strong>условной энтропии</strong>.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.metrics</span><span class="w"> </span><span class="kn">import</span> <span class="n">homogeneity_score</span><span class="p">,</span> <span class="n">completeness_score</span>
+</pre></div>
+</div>
+</section>
+<section id="id7">
+<h2>Пример. Кластеризация.<a class="headerlink" href="#id7" title="Ссылка на этот заголовок">¶</a></h2>
+<p><strong>Customer Personality Analysis</strong> — анализ личности клиента,
+используется для определения <strong>целевых клиентских сегментов</strong>.</p>
+<p>Цель — модифицировать продукты под разные <strong>типы клиентов</strong>, не тратя ресурсы на нецелевую аудиторию.
+Пример: определение сегмента, наиболее вероятного для покупки нового продукта.</p>
+<p>Ссылки на примеры:</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://drive.google.com/file/d/1IhAxWXACLXBcC8GGtHJKx_LaW6h3Mtb3/view?usp=sharing">https://drive.google.com/file/d/1IhAxWXACLXBcC8GGtHJKx_LaW6h3Mtb3/view?usp=sharing</a></p></li>
+<li><p><a class="reference external" href="https://drive.google.com/file/d/1CxmIP9fDBqnFCA_jVvM1tATQmrmVkYRC/view?usp=sharing">https://drive.google.com/file/d/1CxmIP9fDBqnFCA_jVvM1tATQmrmVkYRC/view?usp=sharing</a></p></li>
+</ul>
+</section>
+</section>
+
+
+          </div>
+          
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+<h1 class="logo"><a href="../index.html">AI</a></h1>
+
+
+
+
+
+
+
+
+
+<search id="searchbox" style="display: none" role="search">
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Search"/>
+      <input type="submit" value="Искать" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script><h3>Навигация</h3>
+<p class="caption" role="heading"><span class="caption-text">Примеры экзаменационных задач</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="exam.html">Примеры экзаменационных задач</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Конспекты лекций</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="introduction_to_AI.html">Введение в искусственный интеллект</a></li>
+<li class="toctree-l1"><a class="reference internal" href="speech_signal.html">Речевой сигнал. Основные характеристики</a></li>
+<li class="toctree-l1"><a class="reference internal" href="linear_regression.html">Линейная регрессия</a></li>
+<li class="toctree-l1"><a class="reference internal" href="multivariate_linear_regression.html">Многомерная линейная регрессия. Работа с признаками</a></li>
+<li class="toctree-l1"><a class="reference internal" href="time_series_forecasting.html">Прогнозирование временных рядов</a></li>
+<li class="toctree-l1"><a class="reference internal" href="binary_classification.html">Бинарная классификация</a></li>
+<li class="toctree-l1"><a class="reference internal" href="multi-class_classification.html">Многоклассовая классификация</a></li>
+<li class="toctree-l1"><a class="reference internal" href="neural_networks.html">Нейронные сети</a></li>
+<li class="toctree-l1"><a class="reference internal" href="convolutional_neural_networks.html">Сверточные нейронные сети</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Кластеризация</a></li>
+<li class="toctree-l1"><a class="reference internal" href="segmentation_detection.html">Сегментация, детекция</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Практические занятия</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../practice/project.html">Проект по машинному обучению</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../practice/practice02.html">Работа с аудиоданными</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../practice/practice03.html">Линейная регрессия, регуляризация, подбор параметров</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../practice/practice04.html">Линейная регрессия и сравнение моделей</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../practice/practice05.html">Визуализация, регрессия и прогнозирование временных рядов</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../practice/practice06.html">Контрольная работа №1</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../practice/practice07.html">Классификация, сравнение моделей и работа с речевыми данными</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../practice/practice08.html">Классификация изображений с использованием нейронных сетей</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../practice/practice09.html">Многоклассовая классификация и распознавание образов</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../practice/practice10.html">Контрольная работа №2</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../practice/practice11.html">Нейронные сети, сравнение с классическими моделями</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../practice/practice12.html">Оптимизация нейронных сетей для распознавания цифр и изображений</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../practice/practice14.html">Кластеризация изображений и объектов: методы, применение и анализ качества</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../practice/practice15.html">Контрольная работа №3: Индивидуальные задания</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../practice/practice16.html">Применение моделей YOLO для детекции и сегментации изображений</a></li>
+</ul>
+
+<div class="relations">
+<h3>Related Topics</h3>
+<ul>
+  <li><a href="../index.html">Documentation overview</a><ul>
+      <li>Previous: <a href="convolutional_neural_networks.html" title="предыдущая глава">Сверточные нейронные сети</a></li>
+      <li>Next: <a href="segmentation_detection.html" title="следующая глава">Сегментация, детекция</a></li>
+  </ul></li>
+</ul>
+</div>
+
+
+
+
+
+
+
+
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="footer">
+      &#169;2025, Vika.
+      
+      |
+      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 8.2.3</a>
+      &amp; <a href="https://alabaster.readthedocs.io">Alabaster 1.0.0</a>
+      
+      |
+      <a href="../_sources/topics/clustering.rst.txt"
+          rel="nofollow">Page source</a>
+    </div>
+
+    
+
+    
+  </body>
+</html>

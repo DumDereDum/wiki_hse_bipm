@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+
+<html lang="ru" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Нейронные сети, сравнение с классическими моделями &#8212; документация AI 1.0</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=5ecbeea2" />
+    <link rel="stylesheet" type="text/css" href="../_static/basic.css?v=b08954a9" />
+    <link rel="stylesheet" type="text/css" href="../_static/alabaster.css?v=27fed22d" />
+    <script src="../_static/documentation_options.js?v=9ca2116e"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/translations.js?v=cd1d70c9"></script>
+    <link rel="index" title="Алфавитный указатель" href="../genindex.html" />
+    <link rel="search" title="Поиск" href="../search.html" />
+    <link rel="next" title="Оптимизация нейронных сетей для распознавания цифр и изображений" href="practice12.html" />
+    <link rel="prev" title="Контрольная работа №2" href="practice10.html" />
+   
+  <link rel="stylesheet" href="../_static/custom.css" type="text/css" />
+  
+
+  
+  
+
+  </head><body>
+  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          
+
+          <div class="body" role="main">
+            
+  <section id="id1">
+<h1>Нейронные сети, сравнение с классическими моделями<a class="headerlink" href="#id1" title="Ссылка на этот заголовок">¶</a></h1>
+<section id="id2">
+<h2>Задание 1. Линейная регрессия с несколькими переменными<a class="headerlink" href="#id2" title="Ссылка на этот заголовок">¶</a></h2>
+<p><strong>Датасет:</strong></p>
+<p><a class="reference external" href="https://drive.google.com/file/d/12bIxNr0fHyLABbEoW2jh19Nj5vey90Eg/view?usp=sharing">Ссылка на данные</a></p>
+<p><strong>Задача:</strong></p>
+<ul class="simple">
+<li><p>Решить задачу регрессии с помощью нейронной сети (например, простая полносвязная сеть на Keras/Tensorflow или PyTorch).</p></li>
+<li><p>Решить эту же задачу с помощью стандартных регрессионных моделей (например, LinearRegression, Ridge, Lasso из sklearn).</p></li>
+<li><p>Сравнить результаты по показателям качества (например, R², MAE, RMSE).</p></li>
+<li><p>Сделать выводы о преимуществах и недостатках подходов.</p></li>
+</ul>
+</section>
+<section id="id4">
+<h2>Задание 2. Классификация наличия сердечно-сосудистых заболеваний<a class="headerlink" href="#id4" title="Ссылка на этот заголовок">¶</a></h2>
+<p><strong>Датасет:</strong></p>
+<p><a class="reference external" href="https://drive.google.com/file/d/1ogLmiQmPFmCdXt0s4NzZvOtm9LTmauNK/view?usp=sharing">cardio_binary.csv</a></p>
+<p><strong>Features:</strong></p>
+<ul class="simple">
+<li><p>Возраст (в днях)</p></li>
+<li><p>Рост</p></li>
+<li><p>Вес</p></li>
+<li><p>Пол</p></li>
+<li><p>Систолическое кровяное давление</p></li>
+<li><p>Диастолическое кровяное давление</p></li>
+<li><p>Уровень холестерина (1: норма, 2: выше нормы, 3: сильно выше нормы)</p></li>
+<li><p>Уровень глюкозы (1: норма, 2: выше нормы, 3: сильно выше нормы)</p></li>
+<li><p>Курение</p></li>
+<li><p>Потребление алкоголя</p></li>
+<li><p>Физическая активность</p></li>
+</ul>
+<p><strong>Целевая переменная:</strong></p>
+<ul class="simple">
+<li><p>Y — наличие (1) или отсутствие (0) сердечно-сосудистых заболеваний</p></li>
+</ul>
+<p><strong>Задача:</strong></p>
+<ul class="simple">
+<li><p>Решить задачу бинарной классификации с помощью нейронной сети.</p></li>
+<li><p>Решить ту же задачу с помощью стандартных классификаторов (например, LogisticRegression, RandomForest, SVC).</p></li>
+<li><p>Сравнить по метрикам качества (Accuracy, F1, ROC AUC и др.).</p></li>
+<li><p>Сделать выводы о сравнении методов.</p></li>
+</ul>
+</section>
+<section id="id5">
+<h2>Задание 3. Классификация МРТ-снимков: есть/нет опухоли<a class="headerlink" href="#id5" title="Ссылка на этот заголовок">¶</a></h2>
+<p><strong>Датасеты:</strong></p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://drive.google.com/drive/folders/1_3eo5ITOZbIGkTs-DUjXl2oyw4nHcEM5?usp=sharing">Yes (есть опухоль)</a></p></li>
+<li><p><a class="reference external" href="https://drive.google.com/drive/folders/1dRKdXCjIeUl1n2ehNqT56jh_H-7g_GJ_?usp=sharing">No (нет опухоли)</a></p></li>
+</ul>
+<p><strong>Задача:</strong></p>
+<ul class="simple">
+<li><p>Решить задачу бинарной классификации наличия опухоли на МРТ с помощью нейронной сети (например, CNN).</p></li>
+<li><p>При желании сравнить результат с классическими моделями (например, после извлечения фич с помощью MobileNet).</p></li>
+<li><p>Привести не менее трёх показателей качества (например: Accuracy, F1-score, ROC AUC).</p></li>
+<li><p>Сделать выводы.</p></li>
+</ul>
+</section>
+</section>
+
+
+          </div>
+          
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+<h1 class="logo"><a href="../index.html">AI</a></h1>
+
+
+
+
+
+
+
+
+
+<search id="searchbox" style="display: none" role="search">
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Search"/>
+      <input type="submit" value="Искать" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script><h3>Навигация</h3>
+<p class="caption" role="heading"><span class="caption-text">Примеры экзаменационных задач</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../topics/exam.html">Примеры экзаменационных задач</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Конспекты лекций</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../topics/introduction_to_AI.html">Введение в искусственный интеллект</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../topics/speech_signal.html">Речевой сигнал. Основные характеристики</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../topics/linear_regression.html">Линейная регрессия</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../topics/multivariate_linear_regression.html">Многомерная линейная регрессия. Работа с признаками</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../topics/time_series_forecasting.html">Прогнозирование временных рядов</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../topics/binary_classification.html">Бинарная классификация</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../topics/multi-class_classification.html">Многоклассовая классификация</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../topics/neural_networks.html">Нейронные сети</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../topics/convolutional_neural_networks.html">Сверточные нейронные сети</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../topics/clustering.html">Кластеризация</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../topics/segmentation_detection.html">Сегментация, детекция</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Практические занятия</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="project.html">Проект по машинному обучению</a></li>
+<li class="toctree-l1"><a class="reference internal" href="practice02.html">Работа с аудиоданными</a></li>
+<li class="toctree-l1"><a class="reference internal" href="practice03.html">Линейная регрессия, регуляризация, подбор параметров</a></li>
+<li class="toctree-l1"><a class="reference internal" href="practice04.html">Линейная регрессия и сравнение моделей</a></li>
+<li class="toctree-l1"><a class="reference internal" href="practice05.html">Визуализация, регрессия и прогнозирование временных рядов</a></li>
+<li class="toctree-l1"><a class="reference internal" href="practice06.html">Контрольная работа №1</a></li>
+<li class="toctree-l1"><a class="reference internal" href="practice07.html">Классификация, сравнение моделей и работа с речевыми данными</a></li>
+<li class="toctree-l1"><a class="reference internal" href="practice08.html">Классификация изображений с использованием нейронных сетей</a></li>
+<li class="toctree-l1"><a class="reference internal" href="practice09.html">Многоклассовая классификация и распознавание образов</a></li>
+<li class="toctree-l1"><a class="reference internal" href="practice10.html">Контрольная работа №2</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Нейронные сети, сравнение с классическими моделями</a></li>
+<li class="toctree-l1"><a class="reference internal" href="practice12.html">Оптимизация нейронных сетей для распознавания цифр и изображений</a></li>
+<li class="toctree-l1"><a class="reference internal" href="practice14.html">Кластеризация изображений и объектов: методы, применение и анализ качества</a></li>
+<li class="toctree-l1"><a class="reference internal" href="practice15.html">Контрольная работа №3: Индивидуальные задания</a></li>
+<li class="toctree-l1"><a class="reference internal" href="practice16.html">Применение моделей YOLO для детекции и сегментации изображений</a></li>
+</ul>
+
+<div class="relations">
+<h3>Related Topics</h3>
+<ul>
+  <li><a href="../index.html">Documentation overview</a><ul>
+      <li>Previous: <a href="practice10.html" title="предыдущая глава">Контрольная работа №2</a></li>
+      <li>Next: <a href="practice12.html" title="следующая глава">Оптимизация нейронных сетей для распознавания цифр и изображений</a></li>
+  </ul></li>
+</ul>
+</div>
+
+
+
+
+
+
+
+
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="footer">
+      &#169;2025, Vika.
+      
+      |
+      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 8.2.3</a>
+      &amp; <a href="https://alabaster.readthedocs.io">Alabaster 1.0.0</a>
+      
+      |
+      <a href="../_sources/practice/practice11.rst.txt"
+          rel="nofollow">Page source</a>
+    </div>
+
+    
+
+    
+  </body>
+</html>
