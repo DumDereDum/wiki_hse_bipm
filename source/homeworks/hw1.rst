@@ -10,10 +10,12 @@
 ^^^^^^^^^^^
 
 - HTML с семантическими тегами: ``<header>``, ``<section>``, ``<article>``, ``<footer>``
+- Наличие заголовков (``<h1>``) и подзаголовков (``<h2>``, ``<h3>``), картинки, списка и ссылки
 - Адаптивная вёрстка (брейкпоинты: ≥1024px и ≤768px)
 - Анимации наведения/переходы (hover, transitions)
 - JavaScript: хотя бы один интерактивный элемент
 - Публикация проекта на GitHub Pages
+- Не использовать фреймворки/библиотеки
 
 Критерии оценивания
 ^^^^^^^^^^^^^^^^^^^
@@ -34,3 +36,12 @@
 - Ссылка на репозиторий GitHub
 - Ссылка на GitHub Pages
 - Краткая инструкция запуска (если требуется)
+
+Примеры работ
+^^^^^^^^^^^^^
+
+- https://github.com/sadness52r/sadness52r.github.io
+- https://github.com/IciIcifur/Web_HW1
+- https://github.com/Borshick02/web-homework1
+- https://github.com/bjalyona/zemfira
+- https://github.com/alexshevvv/alexshevvv.github.io

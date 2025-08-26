@@ -72,3 +72,12 @@
 ^^^^^^
 
 - Ссылки на репозитории/деплой и презентацию
+
+Примеры работ
+^^^^^^^^^^^^^
+
+- https://github.com/Sonenka/map-mind
+- https://github.com/IciIcifur/landlord
+- https://github.com/alexshevvv/ticket_system_ass
+- https://github.com/syrok0010/Formtastic
+- https://github.com/MateussssZ/web_project

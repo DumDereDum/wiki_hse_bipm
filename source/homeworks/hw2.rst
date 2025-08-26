@@ -6,12 +6,12 @@
 
 Создать приложение с получением и отображением данных из публичного API.
 
-Инструменты
+Требования
 ^^^^^^^^^^^^
 
 - Vite, JavaScript
-- Публичный API из `public-apis <https://github.com/public-apis/public-apis>`_
-- Fetch-запросы: список и детальная карточка
+- Использовать API из репозитория (`public-apis <https://github.com/public-apis/public-apis>`_) или написать самому
+- Минимум 2 fetch-запроса (например список и детальная карточка)
 - Деплой на GitHub Pages
 
 Примеры
@@ -20,17 +20,6 @@
 - Виджет погоды
 - Библиотека фильмов
 - Конвертер валют
-
-Комментарии преподавателя к реализации
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-- Используйте favicon
-- Скрипты подключать через ``<script defer>``
-- Переход от ``onclick`` к ``addEventListener``
-- Использовать ``classList.toggle`` вместо громоздких if-else
-- Стилизация — по классам, а не по тегам
-- Код — на ``const``/``let``, избегать ``var``
-- Именование в ``camelCase``, избегать лишних комментариев
 
 Критерии оценивания
 ^^^^^^^^^^^^^^^^^^^
@@ -50,3 +39,13 @@
 
 - Ссылка на репозиторий и GitHub Pages
 - Краткая инструкция запуска (если требуется)
+
+
+Примеры работ
+^^^^^^^^^^^^^
+
+- https://github.com/Sonenka/PokeAPI-web-app
+- https://github.com/Kaparya/web_weather
+- https://github.com/LeonidPopcornHSE/web_project_2
+- https://github.com/valeriii25/WebProgramingLab2
+- https://github.com/polya001/web-vite_api

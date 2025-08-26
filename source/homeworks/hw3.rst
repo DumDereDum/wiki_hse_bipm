@@ -38,3 +38,12 @@
 
 - Ссылка на репозиторий и демо
 - Краткая инструкция запуска
+
+Примеры работ
+^^^^^^^^^^^^^
+
+- https://github.com/Sonenka/PokeAPI-react
+- https://github.com/lowwwbank/react_domashka
+- https://github.com/Kaparya/web_weather_react
+- https://github.com/mak48/web_project_3
+- https://github.com/syrok0010/HseWebLab2

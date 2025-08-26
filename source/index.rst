@@ -56,3 +56,4 @@
 - Справочник CSS: https://css-tricks.com/almanac/
 - Интерактивный JS Event Loop: http://latentflip.com/loupe/
 - Инструменты сборки: https://bundlers.tooling.report/
+- `Советы от преподавателя <advices.html>`_
