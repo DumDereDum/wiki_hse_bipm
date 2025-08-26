@@ -6,9 +6,9 @@
 # -- Project information -----------------------------------------------------
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#project-information
 
-project = 'wiki_hse_bipm'
-copyright = '2025, Volkova Sofya'
-author = 'Volkova Sofya'
+project = 'Веб-програмирование'
+copyright = '2025, Volkova Sofya and Hodirev Maxim'
+author = 'Volkova Sofya and Hodirev Maxim'
 
 # -- General configuration ---------------------------------------------------
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#general-configuration
@@ -20,8 +20,13 @@ exclude_patterns = []
 
 language = 'ru'
 
+# Number figures/tables/code-blocks if referenced
+numfig = True
+
 # -- Options for HTML output -------------------------------------------------
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#options-for-html-output
 
 html_theme = 'alabaster'
 html_static_path = ['_static']
+
+# Custom sidebar/logo/theme options could go here later.
