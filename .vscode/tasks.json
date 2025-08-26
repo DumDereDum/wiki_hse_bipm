@@ -1,0 +1,22 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Sphinx: автосборка и открытие на весь экран",
+            "type": "shell",
+            "command": "${workspaceFolder}\\venv\\Scripts\\sphinx-autobuild.exe",
+            "args": [
+                ".",
+                "_build/html",
+                "--open-browser",
+                "--port",
+                "8000"
+            ],
+            "problemMatcher": [],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            }
+        }
+    ]
+}
